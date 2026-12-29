@@ -1,0 +1,49 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #1a1c22;
+  background: #fff;
+  font: 17px/1.5 system-ui, -apple-system, Roboto, sans-serif;
+}
+main { max-width: 440px; margin: 0 auto; padding: 40px 24px; }
+header { text-align: center; margin-bottom: 28px; }
+header img { border-radius: 24px; }
+header p { margin: 0; color: #5a5e6e; }
+h1 { margin: 14px 0 6px; font: 600 28px/1.2 ui-serif, "Noto Serif", Georgia, serif; }
+h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
+.aviso { padding: 22px; border-radius: 20px; background: #dde3fa; color: #1b2560; }
+.aviso p { margin: 0; }
+.aviso p + p { margin-top: 10px; }
+.boton {
+  display: block;
+  padding: 16px;
+  border-radius: 30px;
+  background: #3650b0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.boton:active { background: #2a3f8f; }
+.boton:focus-visible { outline: 3px solid #1b2560; outline-offset: 3px; }
+.datos { margin: 10px 0 28px; color: #5a5e6e; font-size: 14px; text-align: center; }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+li { position: relative; padding: 12px 0 12px 48px; border-bottom: 1px solid #dce0ec; counter-increment: paso; }
+li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  width: 30px;
+  border-radius: 50%;
+  background: #dde3fa;
+  color: #3650b0;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}
+
+/* celular.js dice en <html> qué equipo es; de cada uno se ve solo su parte. */
+.iphone, .otro, .integrado { display: none; }
+html.es-iphone .iphone, html.es-otro .otro, html.es-integrado .integrado { display: block; }
+html.es-iphone .android, html.es-otro .android, html.es-integrado .android { display: none; }
