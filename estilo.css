@@ -43,6 +43,12 @@ li::before {
   text-align: center;
 }
 
+/* Las imágenes van hasta el borde de la pantalla y se pasan con el dedo. */
+.capturas { display: flex; margin: 14px -24px 24px; padding: 0 24px 12px; overflow-x: auto; }
+.capturas a { flex: none; width: 200px; margin-right: 14px; color: #5a5e6e; font-size: 14px; line-height: 1.35; text-align: center; text-decoration: none; }
+.capturas img { display: block; width: 200px; height: 400px; margin-bottom: 8px; border: 1px solid #dce0ec; border-radius: 18px; }
+.capturas a:focus-visible { outline: 3px solid #1b2560; border-radius: 18px; }
+
 /* celular.js dice en <html> qué equipo es; de cada uno se ve solo su parte. */
 .iphone, .otro, .integrado { display: none; }
 html.es-iphone .iphone, html.es-otro .otro, html.es-integrado .integrado { display: block; }
