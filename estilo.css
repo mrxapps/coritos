@@ -25,6 +25,7 @@ h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
   text-align: center;
   text-decoration: none;
 }
+.aviso .boton { margin: 18px 0; }
 .boton:active { background: #2a3f8f; }
 .boton:focus-visible { outline: 3px solid #1b2560; outline-offset: 3px; }
 .datos { margin: 10px 0 28px; color: #5a5e6e; font-size: 14px; text-align: center; }
