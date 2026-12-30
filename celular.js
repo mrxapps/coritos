@@ -14,12 +14,25 @@ function reconocer(navegador) {
   return { clase: 'es-otro' };
 }
 
+// Dentro de Facebook y otras apps: le pide a Android que abra esta página en Chrome, sola y también con el botón.
+// Va en un marco escondido para que, si la app lo bloquea, la página se siga viendo.
+function salirAChrome() {
+  var enChrome = 'intent://mrxapps.github.io/coritos/#Intent;scheme=https;action=android.intent.action.VIEW;' +
+    'category=android.intent.category.BROWSABLE;package=com.android.chrome;end';
+  document.querySelector('.boton').href = enChrome;
+  var marco = document.createElement('iframe');
+  marco.hidden = true;
+  marco.src = enChrome;
+  document.body.appendChild(marco);
+}
+
 if (typeof document === 'undefined') {
   module.exports = reconocer;
 } else {
   var hallado = reconocer(navigator);
   document.documentElement.className = hallado.clase;
   document.addEventListener('DOMContentLoaded', function () {
+    if (hallado.clase === 'es-integrado') salirAChrome();
     var nombres = document.querySelectorAll('.equipo');
     for (var i = 0; hallado.equipo && i < nombres.length; i++) nombres[i].textContent = hallado.equipo;
   });

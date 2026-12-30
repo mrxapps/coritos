@@ -25,6 +25,7 @@ h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
   text-align: center;
   text-decoration: none;
 }
+.android .aviso { margin: 14px 0 0; padding: 14px 18px; font-size: 15px; }
 .boton:active { background: #2a3f8f; }
 .boton:focus-visible { outline: 3px solid #1b2560; outline-offset: 3px; }
 .datos { margin: 10px 0 28px; color: #5a5e6e; font-size: 14px; text-align: center; }
@@ -41,4 +42,4 @@ h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
 /* celular.js dice en <html> qué equipo es; de cada uno se ve solo su parte. */
 .iphone, .otro, .integrado { display: none; }
 html.es-iphone .iphone, html.es-otro .otro, html.es-integrado .integrado { display: block; }
-html.es-iphone .android, html.es-otro .android, html.es-integrado .android { display: none; }
+html.es-iphone .android, html.es-otro .android { display: none; }
