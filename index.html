@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src intent:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Coritos Taquiycuna</title>
@@ -43,16 +43,9 @@
       <p>Aún no está disponible para iPhone.</p>
     </section>
 
-    <section class="integrado aviso">
-      <h2>Falta un paso para descargar</h2>
-      <p>Desde aquí no se puede. Ábrela en Chrome y ahí sale el botón de descarga.</p>
-      <!-- intent:// le pide a Android que abra la página en Chrome. Algunas apps lo bloquean: por eso queda la explicación. -->
-      <a class="boton" href="intent://mrxapps.github.io/coritos/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;end">Abrir en Chrome</a>
-      <p><b>¿No se abre?</b> Toca los tres puntos <b>⋮</b> de arriba y elige abrir en Chrome o en el navegador.</p>
-    </section>
-
     <section class="android">
       <a class="boton" href="https://m2rodri.github.io/coritos-cristianos/Coritos-Taquiycuna.apk">Descargar para Android</a>
+      <p class="integrado aviso">Se abre en Chrome para descargar. <b>¿No se abre?</b> Toca los tres puntos <b>⋮</b> de arriba y elige abrir en el navegador.</p>
       <p class="datos">Pesa menos de 2 MB · Android 7 o más nuevo</p>
       <h2>Cómo se instala</h2>
       <p class="guia">Desliza para ver los 10 pasos.</p>
