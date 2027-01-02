@@ -3,7 +3,7 @@
 // De dónde salen los coritos: el mismo archivo que usa la app. Aquí solo se lee; nunca se cambia.
 
 const FUENTES = [
-  'https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/contenido/coritos.json',
+  ORIGEN,
   // Una copia en otro servicio, por si GitHub no atiende. Puede estar atrasada unas horas.
   'https://cdn.jsdelivr.net/gh/m2rodri/coritos-cristianos@main/contenido/coritos.json',
 ];
@@ -50,10 +50,10 @@ async function leerContenido() {
 async function bajarContenido(versionActual) {
   let problema;
   for (const fuente of FUENTES) {
-    const corte = new AbortController();
-    const reloj = setTimeout(() => corte.abort(), 25_000);
     try {
-      const respuesta = await fetch(fuente, { cache: 'no-cache', signal: corte.signal });
+      const temprano = fuente === ORIGEN ? pedidoTemprano : null;
+      if (temprano) pedidoTemprano = null;
+      const respuesta = await (temprano || pedir(fuente));
       if (!respuesta.ok) throw new Error(`El servidor respondió ${respuesta.status}`);
       const texto = await respuesta.text();
       if (!await firmaValida(texto)) throw new Error('La firma no es válida');
@@ -62,8 +62,6 @@ async function bajarContenido(versionActual) {
       return nuevo;
     } catch (error) {
       problema = error;
-    } finally {
-      clearTimeout(reloj);
     }
   }
   throw problema;

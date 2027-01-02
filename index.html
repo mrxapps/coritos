@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+<!-- Este archivo lo hace armar.cjs: los cambios van en plantilla.html, estilo-app.css y los .js. -->
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; media-src https:; connect-src 'self' https://raw.githubusercontent.com/m2rodri/coritos-cristianos/ https://cdn.jsdelivr.net/gh/m2rodri/; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bB5XiuW7+DAMYGZTblnzpVdTY4H9Yp4voqjbUWh6kk4=' 'sha256-gcXPkgJ26i/8AEQeQ3nS9BzJ5Qcy/sOl0DlCTMvfYMU=' 'sha256-zQZVqxZpnzSaE/tEAmVDcWdqcwUaVnL6vsG4YKPo7LE=' 'sha256-iWzUhPehYbm2KbTruC/i2vdLArTFntoki+n/lgBg/YM=' 'sha256-Mbph7LLrVJXmtTQgenyLyNB0oNRgyyviw/rWoTbvbEM=' 'sha256-WMCx+TgUiHSPd9qqOPlx/zaTL3uEvYNg2W6qMeh0RUg='; style-src 'sha256-I7J/khTx0ui7KIiO8j6i9jQO3QISI7DfQqvxWwkj9qA='; img-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; media-src https:; connect-src 'self' https://raw.githubusercontent.com/m2rodri/coritos-cristianos/ https://cdn.jsdelivr.net/gh/m2rodri/; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Coritos Taquiycuna</title>
@@ -21,19 +22,1651 @@
   <link rel="icon" href="icono-192.png">
   <link rel="apple-touch-icon" href="icono-192.png">
   <link rel="manifest" href="manifiesto.json">
-  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
-  <link rel="stylesheet" href="estilo-app.css">
-  <script src="tema.js"></script>
-  <script defer src="dibujos.js"></script>
-  <script defer src="cancionero.js"></script>
-  <script defer src="contenido.js"></script>
-  <script defer src="app.js"></script>
+  <style>/* Los colores y las medidas de la app (Tema.kt y Pantallas.kt). */
+@font-face { font-family: Tinos; src: url(letra/tinos_regular.woff2); font-display: swap; }
+@font-face { font-family: Tinos; src: url(letra/tinos_cursiva.woff2); font-style: italic; font-display: swap; }
+@font-face { font-family: Tinos; src: url(letra/tinos_negrita.woff2); font-weight: 700; font-display: swap; }
+@font-face { font-family: Tinos; src: url(letra/tinos_negrita_cursiva.woff2); font-weight: 700; font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --azul: #3650b0; --sobre-azul: #fff;
+  --claro: #dde3fa; --sobre-claro: #1b2560;
+  --fondo: #fff; --texto: #1a1c22; --suave: #5a5e6e;
+  --caja-1: #f8f9fe; --caja-2: #f1f3fb; --caja-3: #eceff8; --caja-4: #e6e9f4;
+  --linea: #dce0ec;
+  --tamano: 1;
+}
+:root.oscuro {
+  color-scheme: dark;
+  --azul: #b4c5ff; --sobre-azul: #1b2d60;
+  --claro: #3f4559; --sobre-claro: #dce2f9;
+  --fondo: #111318; --texto: #e3e2e9; --suave: #c5c6d0;
+  --caja-1: #16181e; --caja-2: #1d1f25; --caja-3: #282a2f; --caja-4: #33353a;
+  --linea: #44464f;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { background: var(--caja-4); color: var(--texto); font: 16px/1.5 Roboto, system-ui, -apple-system, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+h1, h2, p { margin: 0; }
+button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+button:focus-visible, a:focus-visible, input[type=radio]:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; }
+hr { width: 100%; height: 1px; margin: 12px 0 0; border: 0; background: var(--linea); }
+[hidden] { display: none !important; }
+.icono { flex: none; display: block; width: 24px; height: 24px; stroke-linecap: round; stroke-linejoin: round; }
+.azul { color: var(--azul); }
+.suave { color: var(--suave); }
+
+/* En un monitor grande queda en el medio. */
+#app {
+  display: flex; flex-direction: column;
+  width: 100%; max-width: 1400px; height: 100vh; height: 100dvh; margin: 0 auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: var(--fondo);
+}
+main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.rollo { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
+.vacio { padding: 32px; color: var(--suave); text-align: center; overflow-wrap: anywhere; }
+
+.cargando { align-items: center; justify-content: center; gap: 20px; padding: 32px !important; color: var(--suave); text-align: center; }
+.cargando img, .acerca img, .bienvenida img { border-radius: 23%; }
+
+/* Arriba */
+.portada { display: flex; align-items: center; padding: 12px 8px 4px 20px; }
+.portada div { flex: 1; min-width: 0; }
+.portada h1 { font: 600 28px/34px "Noto Serif", ui-serif, Georgia, serif; }
+.portada p { color: var(--suave); font-size: 14px; line-height: 20px; }
+.portada .boton-icono { color: var(--azul); }
+.barra { display: flex; align-items: center; min-height: 64px; padding: 4px; margin: calc(-1 * env(safe-area-inset-top)) 0 0; padding-top: calc(4px + env(safe-area-inset-top)); background: var(--caja-2); }
+.titulos { flex: 1; min-width: 0; padding: 0 8px; }
+.titulos h1 { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 20px; font-weight: 400; line-height: 24px; }
+.con-subtitulo h1 { -webkit-line-clamp: 1; }
+.titulos p { color: var(--azul); font-size: 15px; font-weight: 700; line-height: 18px; }
+
+/* Botones */
+.boton-icono { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
+.boton-icono:active, .boton-texto:active { background: var(--caja-4); }
+.boton-icono:disabled, .boton-texto:disabled, .boton-tamano:disabled { opacity: .38; }
+.boton-texto { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 24px; color: var(--azul); font-size: 14px; font-weight: 500; }
+.boton-texto .icono { width: 20px; height: 20px; }
+.boton-lleno { min-height: 48px; padding: 0 24px; border-radius: 24px; background: var(--azul); color: var(--sobre-azul); font-weight: 500; text-align: center; }
+.boton-borde { min-height: 44px; margin: 12px 20px 8px; padding: 0 24px; border: 1px solid var(--suave); border-radius: 22px; color: var(--azul); font-weight: 500; }
+.boton-tamano { width: 52px; height: 52px; border-radius: 50%; background: var(--claro); color: var(--sobre-claro); font-size: 20px; font-weight: 500; text-align: center; }
+.boton-lleno:active, .boton-tamano:active, .boton-numeros:active { filter: brightness(.9); }
+
+/* Buscar */
+.busqueda { display: flex; align-items: center; gap: 10px; padding: 8px 16px; }
+.buscador { flex: 1; display: flex; align-items: center; min-width: 0; height: 56px; padding: 0 4px 0 16px; border-radius: 28px; background: var(--caja-4); color: var(--suave); }
+.buscador input { flex: 1; min-width: 0; height: 100%; margin: 0 0 0 16px; padding: 0; border: 0; outline: 0; appearance: none; -webkit-appearance: none; background: none; color: var(--texto); font: inherit; }
+.buscador input::placeholder { color: var(--suave); opacity: 1; }
+.buscador input::-webkit-search-cancel-button { display: none; }
+.boton-numeros { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--azul); color: var(--sobre-azul); }
+.libros { display: flex; margin: 4px 16px; border: 1px solid var(--suave); border-radius: 21px; overflow: hidden; }
+.libros button { flex: 1; min-height: 40px; font-weight: 500; text-align: center; }
+.libros button + button { border-left: 1px solid var(--suave); }
+.libros [aria-pressed=true] { background: var(--azul); color: var(--sobre-azul); }
+
+/* Listas */
+.grupo { position: sticky; top: 0; z-index: 1; padding: 8px 24px; background: var(--claro); color: var(--sobre-claro); font-size: 18px; font-weight: 700; line-height: 24px; overflow-wrap: anywhere; }
+.fila { display: flex; align-items: center; width: 100%; }
+.fila:active, .album:active, .enlace:active { background: var(--caja-3); }
+.numero { flex: none; width: 56px; color: var(--azul); font-size: 18px; font-weight: 700; text-align: center; }
+.datos { flex: 1; display: flex; align-items: center; min-width: 0; min-height: 48px; padding: 6px 16px 6px 0; border-bottom: 1px solid var(--linea); }
+.textos { flex: 1; min-width: 0; }
+.textos > span { display: block; }
+.textos .titulo { font-weight: 500; line-height: 20px; }
+.textos .linea, .textos .origen { color: var(--suave); font-size: 13px; line-height: 17px; }
+.textos .linea { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.textos .aqui { display: flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--azul); font-size: 13px; font-weight: 700; line-height: 17px; }
+.aqui .icono { width: 16px; height: 16px; }
+.hallada { color: var(--azul); }
+.corazon { margin-left: 8px; color: var(--azul); }
+.corazon .icono { width: 20px; height: 20px; }
+.marcada { box-shadow: inset 6px 0 var(--azul); background: var(--caja-4); background: color-mix(in srgb, var(--azul) 14%, transparent); }
+.tarjeta-marcador { display: flex; align-items: center; gap: 12px; width: calc(100% - 32px); margin: 8px 16px; padding: 12px 16px; border-radius: 16px; background: var(--claro); color: var(--sobre-claro); }
+.tarjeta-marcador small, .tarjeta-marcador strong { display: block; font-size: 13px; line-height: 18px; }
+.tarjeta-marcador strong { font-size: 17px; font-weight: 500; line-height: 23px; }
+.albumes { padding: 16px; }
+.album { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 12px; padding: 24px; border-radius: 20px; background: var(--caja-2); }
+.album > span { flex: 1; }
+.album strong { display: block; font-size: 22px; font-weight: 400; line-height: 28px; }
+.album .detalle { display: block; color: var(--suave); }
+.album b { color: var(--azul); font-size: 22px; }
+
+/* El menú de abajo */
+.menu { display: flex; padding: 10px 4px calc(10px + env(safe-area-inset-bottom)); background: var(--caja-2); }
+.menu button { flex: 1; min-width: 0; color: var(--suave); text-align: center; }
+.pastilla { display: grid; place-items: center; width: 56px; height: 32px; margin: 0 auto 4px; border-radius: 16px; }
+.menu .nombre { display: block; overflow: hidden; font-size: 12px; font-weight: 500; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.menu [aria-current] { color: var(--azul); }
+.menu [aria-current] .pastilla { background: var(--azul); color: var(--sobre-azul); }
+.menu [aria-current] .nombre { font-weight: 700; }
+
+/* Una canción: la tira tiene la anterior, la actual y la siguiente. */
+.visor { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+.tira { display: flex; width: 300%; height: 100%; transform: translateX(calc(-100% / 3)); touch-action: pan-y; }
+.tira.suelta { transition: transform .18s ease-out; }
+.hoja { flex: 1; min-width: 0; padding: 16px; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; }
+.hoja > .origen { padding: 0 0 8px 8px; color: var(--suave); font-size: 14px; }
+.letra { font-size: calc(18px * var(--tamano)); line-height: 1.45; -webkit-user-select: text; user-select: text; }
+.del-libro { font-family: Tinos, "Times New Roman", serif; font-size: calc(20px * var(--tamano)); }
+.recuadro { position: relative; padding: 20px; border: 1px solid var(--linea); border-radius: 24px; background: var(--caja-1); overflow: hidden; }
+.hojas { position: absolute; top: 0; right: 0; width: 190px; height: 190px; color: var(--azul); opacity: .08; }
+.estrofa { position: relative; }
+.estrofa + .estrofa { margin-top: 1em; }
+.estrofa p { white-space: pre-wrap; overflow-wrap: break-word; }
+.con-margen { display: flex; }
+.margen { flex: none; width: var(--margen); text-align: right; white-space: pre; }
+.coro { text-align: left; }
+.del-libro .coro { font-style: italic; font-weight: 700; }
+.verso { flex: 1; min-width: 0; padding-left: .4em; }
+.audio { display: inline-flex; align-items: center; color: var(--suave); font-weight: 500; }
+.audio span + span { padding: 0 16px 0 14px; }
+.redondo { flex: none; padding: 6px; border-radius: 50%; background: var(--azul); color: var(--sobre-azul); }
+.audio:disabled .redondo { background: var(--caja-4); color: var(--texto); }
+.tono, .autor { color: var(--suave); font-size: 16px; line-height: 20px; }
+.himno:not(.del-libro) .tono, .himno:not(.del-libro) .autor { font-size: 14px; }
+.tono { padding-top: 8px; }
+.himno hr { margin: 12px 0 16px; }
+.versos { width: max-content; max-width: 100%; margin: 0 auto; }
+.autor { padding: 24px 0 16px; font-style: italic; text-align: right; }
+.otro-grupo { position: absolute; top: 12px; left: 50%; max-width: 90%; padding: 10px 20px; border-radius: 24px; background: var(--azul); color: var(--sobre-azul); font-size: 17px; font-weight: 700; text-align: center; box-shadow: 0 2px 6px #0004; transform: translateX(-50%); animation: pasa 2.5s forwards; pointer-events: none; }
+@keyframes pasa { 0%, 100% { opacity: 0; } 8%, 90% { opacity: 1; } }
+.barra-cancion { padding-bottom: env(safe-area-inset-bottom); background: var(--caja-2); }
+.pasar { display: flex; align-items: center; justify-content: space-between; padding: 4px; border-bottom: 1px solid var(--linea); }
+.tamanos { display: flex; align-items: center; justify-content: space-evenly; padding: 8px; }
+.porcentaje { min-width: 64px; text-align: center; }
+
+/* Ajustes y "Acerca de la app" */
+.ajustes, .acerca { padding-bottom: 24px; }
+.ajustes h2, .acerca section h2 { padding: 20px 20px 8px; color: var(--azul); font-size: 15px; font-weight: 600; }
+.ajustes p { padding: 0 20px; }
+.opcion { display: flex; align-items: center; gap: 16px; min-height: 52px; padding: 0 20px; font-size: 17px; cursor: pointer; }
+.opcion input { width: 20px; height: 20px; margin: 0; accent-color: var(--azul); }
+.juntos { justify-content: flex-start; gap: 12px; padding: 0 20px; }
+.ajustes .muestra { padding: 8px 20px; font-size: calc(18px * var(--tamano)); line-height: 1.45; }
+.enlace { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 64px; padding: 12px 20px; color: inherit; font-size: 17px; font-weight: 500; text-decoration: none; }
+.enlace .icono { color: var(--suave); }
+.acerca { text-align: center; }
+.acerca img { display: block; margin: 28px auto 16px; }
+.nombre-app { font-size: 24px; }
+.acerca section { text-align: left; }
+.ficha { display: grid; gap: 8px; margin: 0 20px; padding: 18px; border-radius: 16px; background: var(--caja-3); line-height: 23px; }
+.ficha:first-child { margin-top: 20px; }
+.centrada { text-align: center; }
+
+.ajustes > *, .acerca > section { max-width: 640px; }
+.acerca > section { margin: 0 auto; }
+
+/* Ventanas */
+dialog { width: min(340px, calc(100vw - 48px)); max-height: 85%; padding: 24px; overflow: auto; border: 0; border-radius: 28px; background: var(--caja-3); color: var(--texto); }
+dialog::backdrop { background: #0008; }
+dialog:focus { outline: 0; }
+dialog h2 { margin-bottom: 12px; font-size: 24px; font-weight: 400; line-height: 32px; }
+dialog p { color: var(--suave); }
+#numeros p { min-height: 48px; }
+.teclas { display: grid; grid-template-columns: repeat(3, 1fr); }
+.teclas button { min-height: 52px; border-radius: 26px; color: var(--azul); font-size: 24px; text-align: center; }
+.teclas button:active { background: var(--claro); }
+.acciones { display: flex; justify-content: flex-end; margin-top: 12px; }
+.bienvenida { text-align: center; }
+.bienvenida h2 { margin-top: 12px; font-weight: 700; }
+.bienvenida div { display: grid; gap: 10px; }
+.bienvenida p { line-height: 23px; }
+.bienvenida .boton-lleno { width: 100%; margin-top: 24px; }
+.nuevos { max-height: 320px; overflow: auto; }
+.nuevos b { display: block; margin-top: 8px; }
+
+#globo { position: fixed; bottom: calc(110px + env(safe-area-inset-bottom)); left: 50%; z-index: 3; width: max-content; max-width: 86vw; padding: 12px 20px; border-radius: 24px; background: #32343c; color: #fff; font-size: 15px; text-align: center; opacity: 0; transform: translateX(-50%); transition: opacity .2s; pointer-events: none; }
+#globo.visible { opacity: 1; }
+#circulo { position: fixed; top: env(safe-area-inset-top); left: 50%; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: var(--caja-3); box-shadow: 0 2px 6px #0004; transform: translate(-50%, -60px); pointer-events: none; }
+#circulo::after { content: ""; position: absolute; inset: 9px; border: 3px solid var(--azul); border-top-color: transparent; border-radius: 50%; }
+#circulo.girando { transform: translate(-50%, 70px); }
+#circulo.girando::after { animation: gira .8s linear infinite; }
+@keyframes gira { to { transform: rotate(1turn); } }
+
+/* Con más ancho, las listas van en columnas. */
+@media (min-width: 568px) {
+  .rollo > section, .resultados { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); align-content: start; }
+  .rollo > section > .grupo { grid-column: 1 / -1; }
+  .fila { align-items: stretch; }
+  .numero { align-self: center; }
+  .albumes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; align-content: start; }
+  .album { margin: 0; }
+  /* La letra queda en el medio, de un ancho cómodo de leer. */
+  .hoja { padding-inline: max(16px, calc((min(100vw, 1400px) - 760px) / 2)); }
+}
+@media (min-width: 1000px) {
+  .rollo > section, .resultados { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+}
+
+/* Computadoras, tablets y celulares echados: el menú va al costado. */
+@media (min-width: 840px), (orientation: landscape) and (max-height: 500px) {
+  #app:not(.cargando) { display: grid; grid-template: auto minmax(0, 1fr) auto / auto minmax(0, 1fr); padding-bottom: env(safe-area-inset-bottom); }
+  #app > * { grid-column: 2; }
+  #app > header { grid-row: 1; }
+  #app > main { grid-row: 2; }
+  #app > .menu { grid-area: 1 / 1 / 4 / 2; }
+  .menu { flex-direction: column; justify-content: center; gap: 12px; width: 104px; padding: 8px 4px; }
+  .menu button { flex: none; }
+  #app.en-cancion > * { grid-column: 1 / 3; }
+  #app.en-cancion > footer { grid-row: 3; }
+  .busqueda, .libros, .tarjeta-marcador { width: calc(100% - 32px); max-width: 640px; }
+  .busqueda { width: 100%; max-width: 672px; }
+  .barra-cancion { display: flex; align-items: center; justify-content: center; gap: 48px; }
+  .pasar { flex: 0 1 340px; border: 0; }
+  .tamanos { gap: 12px; }
+}
+
+/* Celular echado: todo más bajito, para que entre más letra. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .barra { min-height: 48px; padding-block: 0; }
+  .portada { padding-block: 4px 0; }
+  .portada h1 { font-size: 22px; line-height: 26px; }
+  .portada p { line-height: 16px; }
+  .busqueda { padding-block: 4px; }
+  .buscador, .boton-numeros { height: 48px; }
+  .boton-numeros { width: 48px; }
+  .libros button { min-height: 34px; }
+  .menu { gap: 2px; width: 92px; }
+  .menu button:not([aria-current]) .pastilla { height: 26px; }
+  .pastilla { margin-bottom: 0; }
+  .pasar, .tamanos { padding: 2px 8px; }
+  .boton-tamano { width: 44px; height: 44px; }
+  dialog { max-height: 96%; padding: 14px 24px; }
+  #numeros { width: min(520px, 92vw); }
+  #numeros p { min-height: 0; margin: 0; }
+  #numeros h2 { margin: 0; }
+  .teclas { grid-template-columns: repeat(6, 1fr); }
+  .teclas button { min-height: 48px; }
+}
+
+/* Con mouse, se marca lo que se puede tocar. */
+@media (hover: hover) and (pointer: fine) {
+  .fila:not(.marcada):hover, .album:hover, .enlace:hover, .boton-icono:not(:disabled):hover, .boton-texto:not(:disabled):hover { background: var(--caja-3); }
+  .teclas button:hover, .menu button:not([aria-current]):hover .pastilla { background: var(--claro); }
+}
+</style>
+  <script>'use strict';
+
+// Va antes que todo lo demás, para que quien usa el tema oscuro no vea un destello blanco al abrir.
+function leerGuardado(clave) {
+  // Con las cookies bloqueadas, el navegador no deja ni leer: la web sigue, sin recordar nada.
+  try { return localStorage.getItem('coritos.' + clave); } catch { return null; }
+}
+
+function pintarTema() {
+  const tema = leerGuardado('tema') || 'CLARO';
+  const oscuro = tema === 'OSCURO' || (tema === 'AUTOMATICO' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.classList.toggle('oscuro', oscuro);
+  document.querySelector('meta[name=theme-color]').content = oscuro ? '#111318' : '#ffffff';
+}
+
+pintarTema();
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', pintarTema);
+</script>
+  <script>'use strict';
+
+// Pide los coritos apenas llega la página, sin esperar al resto. contenido.js recibe la respuesta.
+const ORIGEN = 'https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/contenido/coritos.json';
+const ESPERA_MS = 25_000;
+
+function pedir(fuente) {
+  const corte = new AbortController();
+  setTimeout(() => corte.abort(), ESPERA_MS);
+  return fetch(fuente, { cache: 'no-cache', signal: corte.signal });
+}
+
+let pedidoTemprano = pedir(ORIGEN);
+// Si falla, lo ve quien lo usa.
+pedidoTemprano.catch(() => {});
+</script>
 </head>
 <body>
-  <div id="app"><noscript>Para ver los coritos, activa JavaScript en tu navegador.</noscript></div>
+  <div id="app" class="cargando">
+    <img src="icono-192.png" alt="" width="104" height="104">
+    <p role="status">Cargando los coritos…</p>
+    <noscript>Para ver los coritos, activa JavaScript en tu navegador.</noscript>
+  </div>
   <dialog id="numeros" aria-label="Ir a un número"></dialog>
   <dialog id="anuncio"></dialog>
   <div id="circulo" aria-hidden="true"></div>
   <div id="globo" role="status"></div>
+  <script>'use strict';
+
+// Los mismos dibujos de la app. Cada trazo: [forma, si va relleno, grosor de la línea]. Todos miden 24 x 24, menos hojas, 200 x 200.
+const DIBUJOS = {
+  hojas: [["M70,196 Q92,120 128,14 L131,15 Q97,120 74,197z", 1, 0], ["M80.0,168.0 Q64.4,139.7 27.4,143.5 Q48.3,174.2 80.0,168.0z", 1, 0], ["M82.0,158.0 Q113.3,165.8 135.8,136.3 Q99.1,130.6 82.0,158.0z", 1, 0], ["M88.8,140.0 Q78.3,111.9 43.8,110.8 Q58.9,141.8 88.8,140.0z", 1, 0], ["M90.8,130.0 Q120.6,133.4 137.2,103.2 Q102.8,102.5 90.8,130.0z", 1, 0], ["M97.6,112.0 Q91.8,84.9 60.5,79.7 Q70.0,110.0 97.6,112.0z", 1, 0], ["M99.6,102.0 Q127.3,101.5 138.4,71.7 Q106.8,75.3 99.6,102.0z", 1, 0], ["M106.4,84.0 Q104.8,58.7 77.0,50.2 Q81.6,78.9 106.4,84.0z", 1, 0], ["M108.4,74.0 Q133.5,70.2 139.5,41.8 Q111.3,48.8 108.4,74.0z", 1, 0], ["M115.2,56.0 Q117.2,33.0 93.2,22.1 Q93.4,48.5 115.2,56.0z", 1, 0], ["M117.2,46.0 Q139.4,39.6 140.9,13.3 Q116.4,22.9 117.2,46.0z", 1, 0], ["M124.0,28.0 Q128.9,7.8 108.8,-4.6 Q105.4,18.8 124.0,28.0z", 1, 0], ["M126.0,18.0 Q145.1,9.8 142.9,-13.8 Q122.1,-2.4 126.0,18.0z", 1, 0], ["M129.0,16.0 Q139.9,8.2 136.4,-6.8 Q124.7,3.3 129.0,16.0z", 1, 0]],
+  ajustes: [["M10.3,5.0L10.4,2.3L13.6,2.3L13.7,5.0L15.7,5.8L17.7,4.1L19.9,6.3L18.2,8.3L19.0,10.3L21.7,10.4L21.7,13.6L19.0,13.7L18.2,15.7L19.9,17.7L17.7,19.9L15.7,18.2L13.7,19.0L13.6,21.7L10.4,21.7L10.3,19.0L8.3,18.2L6.3,19.9L4.1,17.7L5.8,15.7L5.0,13.7L2.3,13.6L2.3,10.4L5.0,10.3L5.8,8.3L4.1,6.3L6.3,4.1L8.3,5.8ZM9,12a3,3 0,1 0,6 0a3,3 0,1 0,-6 0", 0, 2]],
+  album: [["M5,7h14a2,2 0,0 1,2 2v10a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2V9a2,2 0,0 1,2 -2zM6,3.5h12M10.5,17v-5l4,-0.8v4.5M7.5,17a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0M11.5,15.7a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0", 0, 2]],
+  album_lleno: [["M6,2.5h12v2H6z", 1, 0], ["M5,6h14a3,3 0,0 1,3 3v10a3,3 0,0 1,-3 3H5a3,3 0,0 1,-3 -3V9a3,3 0,0 1,3 -3zM11.6,9.8h3.8v2h-2v4.7a2.1,2.1 0,1 1,-1.8 -2.08z", 1, 0]],
+  anterior: [["M15.41,7.41L14,6l-6,6 6,6 1.41,-1.41L10.83,12z", 1, 0]],
+  atras: [["M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20z", 1, 0]],
+  buscar: [["M15.5,14h-0.79l-0.28,-0.27C15.41,12.59 16,11.11 16,9.5 16,5.91 13.09,3 9.5,3S3,5.91 3,9.5 5.91,16 9.5,16c1.61,0 3.09,-0.59 4.23,-1.57l0.27,0.28v0.79l5,4.99L20.49,19l-4.99,-5zM9.5,14C7.01,14 5,11.99 5,9.5S7.01,5 9.5,5 14,7.01 14,9.5 11.99,14 9.5,14z", 1, 0]],
+  cerrar: [["M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12z", 1, 0]],
+  favorito: [["M12,21.35l-1.45,-1.32C5.4,15.36 2,12.28 2,8.5 2,5.42 4.42,3 7.5,3c1.74,0 3.41,0.81 4.5,2.09C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.42 22,8.5c0,3.78 -3.4,6.86 -8.55,11.54L12,21.35z", 1, 0]],
+  favorito_borde: [["M16.5,3c-1.74,0 -3.41,0.81 -4.5,2.09C10.91,3.81 9.24,3 7.5,3 4.42,3 2,5.42 2,8.5c0,3.78 3.4,6.86 8.55,11.54L12,21.35l1.45,-1.32C18.6,15.36 22,12.28 22,8.5 22,5.42 19.58,3 16.5,3zM12.1,18.55l-0.1,0.1 -0.1,-0.1C7.14,14.24 4,11.39 4,8.5 4,6.5 5.5,5 7.5,5c1.54,0 3.04,0.99 3.57,2.36h1.87C13.46,5.99 14.96,5 16.5,5c2,0 3.5,1.5 3.5,3.5 0,2.89 -3.14,5.74 -7.9,10.05z", 1, 0]],
+  libro: [["M12,6c-2.5,-1.8 -5.5,-2 -9,-1.5v14c3.5,-0.5 6.5,-0.3 9,1.5c2.5,-1.8 5.5,-2 9,-1.5v-14C17.5,4 14.5,4.2 12,6zM12,6v14", 0, 2]],
+  libro_lleno: [["M11.2,5.4C8.6,3.6 5.6,3.4 2,3.9V19.6c3.6,-0.5 6.6,-0.4 9.2,1.4z", 1, 0], ["M12.8,5.4C15.4,3.6 18.4,3.4 22,3.9V19.6c-3.6,-0.5 -6.6,-0.4 -9.2,1.4z", 1, 0]],
+  lista: [["M3,5h2v2H3zM3,11h2v2H3zM3,17h2v2H3zM8,5h13v2H8zM8,11h13v2H8zM8,17h13v2H8z", 1, 0]],
+  marcador: [["M17,3H7c-1.1,0 -2,0.9 -2,2v16l7,-3 7,3V5c0,-1.1 -0.9,-2 -2,-2z", 1, 0]],
+  pausa: [["M6,5h4v14h-4zM14,5h4v14h-4z", 1, 0]],
+  quechua: [["M2.5,20L9,9.5L12.7,15.4L15,12L21.5,20z", 0, 1.8], ["M14.5,6.2a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0z", 0, 1.8]],
+  quechua_lleno: [["M2.5,20L9,9.5L12.7,15.4L15,12L21.5,20z", 1, 1.8], ["M14.5,6.2a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0z", 1, 1.8]],
+  reproducir: [["M8,5v14l11,-7z", 1, 0]],
+  siguiente: [["M10,6L8.59,7.41 13.17,12l-4.58,4.59L10,18l6,-6z", 1, 0]],
+  teclado: [["M4,4h4v4h-4z", 1, 0], ["M4,10h4v4h-4z", 1, 0], ["M4,16h4v4h-4z", 1, 0], ["M10,4h4v4h-4z", 1, 0], ["M10,10h4v4h-4z", 1, 0], ["M10,16h4v4h-4z", 1, 0], ["M16,4h4v4h-4z", 1, 0], ["M16,10h4v4h-4z", 1, 0], ["M16,16h4v4h-4z", 1, 0]],
+};
+</script>
+  <script>'use strict';
+
+// Lee el archivo de coritos y busca en él, igual que la app (Cancionero.kt y Busqueda.kt). No toca la pantalla: se prueba con node.
+
+const ETIQUETA = /<\/?[bi]>/g;
+
+/** Las partes de una línea, cada una con su estilo. El texto admite <b> e <i>. */
+function tramos(linea) {
+  const partes = [];
+  let negrita = false;
+  let cursiva = false;
+  let desde = 0;
+  const agregar = (hasta) => {
+    if (hasta > desde) {
+      partes.push({ texto: linea.slice(desde, hasta).replaceAll('&lt;', '<').replaceAll('&amp;', '&'), negrita, cursiva });
+    }
+  };
+  for (const hallada of linea.matchAll(ETIQUETA)) {
+    agregar(hallada.index);
+    const abre = hallada[0][1] !== '/';
+    if (hallada[0].includes('b')) negrita = abre; else cursiva = abre;
+    desde = hallada.index + hallada[0].length;
+  }
+  agregar(linea.length);
+  return partes;
+}
+
+const textoPlano = (linea) => tramos(linea).map((t) => t.texto).join('');
+
+const despuesDelTab = (linea) => linea.slice(linea.indexOf('\t') + 1);
+
+/** Quita mayúsculas, tildes, apóstrofos y signos, para que se encuentre aunque se escriba distinto. */
+const paraBuscar = (texto) => texto.replace(/['’‘´`ʼªº°]/g, '').normalize('NFD').replace(/\p{Mn}+/gu, '')
+  .toLowerCase().replace(/[^\p{L}\p{Nd}]+/gu, ' ').trim();
+
+/** Si es un año, lo dice. */
+const nombreGrupo = (grupo) => (/^\d{4}$/.test(grupo) ? `Año ${grupo}` : grupo);
+
+/** Una canción del archivo. Las de una lista con varios libros son copias con su número y su libro: ver [enLista]. */
+class Cancion {
+  constructor(c, comoHimnario, tipoDeLibro) {
+    if (!c.letra.some((linea) => linea.trim())) throw new Error('Canción sin letra');
+    this.id = c.id;
+    this.numero = c.numero ?? null;
+    this.titulo = c.titulo;
+    this.letra = c.letra;
+    this.grupo = c.grupo ?? null;
+    this.audio = c.audio || null;
+    this.comoHimnario = comoHimnario;
+    this.tipoDeLibro = tipoDeLibro;
+    this.libro = null;
+    this.numeroEnLibro = null;
+    this.seccion = this.grupo && nombreGrupo(this.grupo);
+    this.decirLibro = false;
+
+    // Las líneas sin tabulador son indicaciones, no letra: solo si no hay otra cosa.
+    const primeras = [...c.letra.filter((l) => l.includes('\t')), ...c.letra.filter((l) => !l.includes('\t'))];
+    this.primeraLinea = primeras.map((l) => textoPlano(despuesDelTab(l)).trim()).find(Boolean) || '';
+
+    // Las líneas en cursiva de arriba de la letra: el tono y el autor. Lo que tiene números es el tono: "H. y C. 477".
+    const vacia = c.letra.indexOf('');
+    let arriba = c.letra.slice(0, vacia < 0 ? c.letra.length : vacia);
+    if (!arriba.every((l) => l.startsWith('<i>') && l.endsWith('</i>'))) arriba = [];
+    const encabezado = arriba.map((l) => textoPlano(l).trim());
+    const ultima = encabezado[encabezado.length - 1];
+    this.autor = ultima && !ultima.startsWith('Tono') && !/\d/.test(ultima) ? ultima : null;
+    this.tonos = encabezado.filter((l) => l !== this.autor);
+    this.soloLetra = c.letra.slice(arriba.length);
+    while (this.soloLetra[0] === '') this.soloLetra.shift();
+  }
+
+  enLista(cambios) {
+    return Object.assign(Object.create(Cancion.prototype), this, { preparada: null }, cambios);
+  }
+
+  get tituloCompleto() { return this.numero === null ? this.titulo : `${this.numero}. ${this.titulo}`; }
+
+  /** De dónde viene, con el número que tiene allí. */
+  get origen() {
+    return this.libro && (this.numeroEnLibro === null ? this.libro : `${this.libro}, n.º ${this.numeroEnLibro}`);
+  }
+
+  /** Con qué letra empieza el título: "1ª Corintios" va en la C. */
+  get inicial() { return paraBuscar(this.titulo.replace(/^\d(ª|°|ra|da)\s/, '')).match(/\p{L}/u)?.[0].toUpperCase() ?? null; }
+
+  /** El texto preparado una sola vez para que buscar sea inmediato. Empieza con un espacio para encontrar comienzos de palabra. */
+  get indice() {
+    if (!this.preparada) {
+      const titulo = ` ${paraBuscar(this.titulo)}`;
+      const todo = `${titulo} ${paraBuscar(this.letra.map(textoPlano).join(' '))}`;
+      this.preparada = {
+        numero: this.numero === null ? null : String(this.numero),
+        numeroEnLibro: this.numeroEnLibro === null ? null : String(this.numeroEnLibro),
+        grupo: this.grupo && paraBuscar(this.grupo),
+        titulo,
+        comienzo: ` ${paraBuscar(this.primeraLinea)}`,
+        todo,
+        pegado: todo.replaceAll(' ', ''),
+        sonidos: null,
+      };
+    }
+    return this.preparada;
+  }
+}
+
+/** Una lista de canciones, o una sección con álbumes si [albumes] no es null. */
+class Coleccion {
+  constructor(datos) {
+    Object.assign(this, { canciones: [], detalle: null, albumes: null, libro: null, cada: 'corito', aparte: false, icono: null }, datos);
+  }
+
+  get titulo() { return this.libro || this.nombre; }
+
+  get clase() { return `${this.cada[0].toUpperCase()}${this.cada.slice(1)}s`; }
+
+  get total() { return this.canciones.length + (this.albumes || []).reduce((suma, a) => suma + a.total, 0); }
+
+  get cuantas() { return this.total === 1 ? `1 ${this.cada}` : `${this.total} ${this.cada}s`; }
+
+  /** Si se puede ir a una canción por su número. */
+  get numerada() {
+    const numeros = this.canciones.map((c) => c.numero);
+    return numeros.length > 0 && !numeros.includes(null) && new Set(numeros).size === numeros.length;
+  }
+
+  tiene(id) { return this.canciones.some((c) => c.id === id); }
+
+  con(cambios) { return new Coleccion({ ...this, ...cambios }); }
+}
+
+function leerColeccion(c, himnarioDeArriba = !!c.aparte, tipoDeArriba = !!c.aparte) {
+  const comoHimnario = 'diseno' in c ? c.diseno === 'himnario' : himnarioDeArriba;
+  const tipoDeLibro = 'tipoDeLetra' in c ? c.tipoDeLetra === 'libro' : tipoDeArriba;
+  return new Coleccion({
+    id: c.id,
+    nombre: c.nombre,
+    canciones: (c.canciones || []).map((x) => new Cancion(x, comoHimnario, tipoDeLibro)),
+    detalle: c.detalle ?? null,
+    albumes: c.albumes ? c.albumes.map((a) => leerColeccion(a, comoHimnario, tipoDeLibro)) : null,
+    libro: c.libro ?? null,
+    cada: c.cada || 'corito',
+    aparte: !!c.aparte,
+    icono: c.icono?.dibujo && c.icono.lleno ? c.icono : null,
+  });
+}
+
+class Cancionero {
+  /** Lanza un error si el archivo está dañado o es de un formato que esta web no conoce. */
+  constructor(texto) {
+    const raiz = JSON.parse(texto);
+    if (raiz.formato !== 1) throw new Error('Formato desconocido');
+    this.version = raiz.version;
+    this.presentacion = raiz.presentacion || [{ texto: raiz.acerca }];
+    this.bienvenida = raiz.bienvenida || null;
+    const lista = raiz.lista || {};
+    this.completa = !!lista.completa;
+
+    const colecciones = raiz.colecciones.map((c) => leerColeccion(c));
+    const comoLibro = (c) => c.con({ id: `libro-${c.id}`, nombre: c.titulo });
+    /** Cada libro con sus propias canciones y números. Ninguna canción está en dos. */
+    this.libros = colecciones.flatMap((c) => c.albumes || [comoLibro(c)]);
+    this.aparte = colecciones.filter((c) => c.aparte).flatMap((c) => c.albumes || []);
+    this.canciones = this.libros.flatMap((l) => l.canciones);
+    if (!this.canciones.length) throw new Error('No hay canciones');
+
+    /** La lista general: las canciones de todos los libros, menos los que van aparte. */
+    const titulos = ['ninguno', 'letra'].includes(lista.titulos) ? lista.titulos : 'libro';
+    const juntas = this.libros.filter((l) => !this.aparte.includes(l)).flatMap((libro) => libro.canciones.map((c) => c.enLista({
+      libro: libro.nombre,
+      numeroEnLibro: c.numero,
+      seccion: titulos === 'ninguno' ? null : titulos === 'letra' ? c.inicial : [libro.nombre, c.seccion].filter(Boolean).join(' · '),
+      decirLibro: !!lista.libro,
+    })));
+    const lugar = new Map((lista.orden || []).map((id, i) => [id, i]));
+    juntas.sort((a, b) => (lugar.get(a.id) ?? 1e9) - (lugar.get(b.id) ?? 1e9));
+    if (lista.numeros !== 'libro') juntas.forEach((c, i) => { c.numero = i + 1; });
+    const [primera] = colecciones;
+    this.general = new Coleccion({ id: primera.id, nombre: primera.nombre, canciones: juntas, icono: primera.icono });
+
+    /** Todas: las de la lista general y las de los libros que van aparte, que dicen de cuál son. */
+    this.todas = this.general.canciones.concat(this.aparte.flatMap((libro) => libro.canciones.map((c) => c.enLista({
+      libro: libro.nombre, numeroEnLibro: c.numero, decirLibro: true,
+    }))));
+
+    /** Lo que se ve en el menú. */
+    const sueltos = colecciones.filter((c) => !c.albumes).map(comoLibro);
+    this.secciones = [this.general, ...colecciones.filter((c) => c.albumes)
+      .map((s, i) => (i === 0 ? s.con({ albumes: sueltos.concat(s.albumes) }) : s))];
+    this.listas = this.secciones.flatMap((s) => [s, ...(s.albumes || [])]);
+
+    const ids = [...this.canciones.map((c) => c.id), ...this.listas.map((l) => `lista ${l.id}`)];
+    if (new Set(ids).size !== ids.length) throw new Error('Hay ids repetidos');
+  }
+
+  /** La lista en la que está la canción: la general o la de su libro, si va aparte. */
+  listaDe(id) { return this.aparte.find((l) => l.tiene(id)) || this.general; }
+
+  /** Los libros con canciones que no estaban en [anterior], solo con esas canciones. */
+  nuevasDesde(anterior) {
+    const conocidas = new Set(anterior.canciones.map((c) => c.id));
+    return this.libros.map((l) => l.con({ canciones: l.canciones.filter((c) => !conocidas.has(c.id)) })).filter((l) => l.canciones.length);
+  }
+}
+
+const tienePalabra = (texto, palabra) => texto.includes(` ${palabra} `) || texto.endsWith(` ${palabra}`);
+
+/** Iguala las letras que se confunden al escribir: "b" y "v", "s", "c" y "z", "ll" e "y", la "h"... */
+const sonido = (palabra) => palabra.replaceAll('ch', 'x').replaceAll('hu', 'w').replaceAll('h', '').replaceAll('ll', 'y')
+  .replace(/c(?=[ei])/g, 's').replace(/g(?=[ei])/g, 'j').replace(/qu(?=[ei])/g, 'k')
+  .replace(/[cq]/g, 'k').replaceAll('v', 'b').replaceAll('z', 's').replace(/(.)\1+/g, '$1');
+
+/** Cuántas letras hay que cambiar, poner o quitar en [buscado] para que [palabra] empiece así. */
+function diferencias(buscado, palabra, maximo) {
+  if (palabra.startsWith(buscado)) return 0;
+  if (maximo === 0 || palabra.length < buscado.length - maximo) return maximo + 1;
+  let fila = Array.from({ length: palabra.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= buscado.length; i++) {
+    const nueva = [i];
+    for (let j = 1; j <= palabra.length; j++) {
+      nueva[j] = Math.min(fila[j - 1] + (buscado[i - 1] === palabra[j - 1] ? 0 : 1), fila[j] + 1, nueva[j - 1] + 1);
+    }
+    fila = nueva;
+    if (Math.min(...fila) > maximo) return maximo + 1;
+  }
+  return Math.min(...fila);
+}
+
+/** Una palabra con sus apóstrofos y tildes. */
+const PALABRA = /[\p{L}\p{Nd}\p{Mn}'’‘´`ʼªº°]+/gu;
+
+/** Lo que la persona escribió, ya entendido: un número de canción o palabras en cualquier orden. */
+class Consulta {
+  constructor(texto) {
+    this.frase = paraBuscar(texto)
+      // "salmo23" es "salmo 23", "1ra corintios" es "1 corintios" y "n° 35" es "35".
+      .replace(/\b([1-3])(ra|er|ro|da|do|a|o)\b/g, '$1')
+      .replace(/(\p{L})(?=\d)/gu, '$1 ').replace(/(\d)(?=\p{L})/gu, '$1 ')
+      .replace(/^(n|no|nro|num|numero|corito|coro|ano) (?=\d+$)/, '');
+    this.terminos = this.frase.split(' ').filter(Boolean);
+    this.numero = /^\d+$/.test(this.frase) ? this.frase.replace(/^0+(?=\d)/, '') : null;
+  }
+
+  /** Las canciones encontradas, primero las que mejor coinciden. En [otras] busca solo si en [canciones] no hay. */
+  buscarEn(canciones, otras = []) {
+    if (!this.terminos.length) return { canciones, parecidas: false, deOtros: false };
+    const sonidos = this.terminos.map(sonido);
+    for (const parecidas of this.numero ? [false] : [false, true]) {
+      for (const deOtros of [false, true]) {
+        const halladas = (deOtros ? otras : canciones)
+          .map((c) => [c, parecidas ? this.parecido(c.indice, sonidos) : this.puntaje(c.indice)])
+          .filter(([, puntaje]) => puntaje !== null).sort((a, b) => a[1] - b[1]).map(([c]) => c);
+        if (halladas.length) return { canciones: halladas, parecidas, deOtros };
+      }
+    }
+    return { canciones: [], parecidas: false, deOtros: false };
+  }
+
+  /** Menos es mejor; null si no coincide. */
+  puntaje(i) {
+    const { frase, terminos, numero } = this;
+    if (numero !== null) {
+      if (i.numero === numero) return 0;
+      if (i.numeroEnLibro === numero) return 1;
+      if (i.numero?.startsWith(numero)) return 2;
+      if (i.grupo === numero) return 3;
+      if (tienePalabra(i.titulo, numero)) return 4;
+      return tienePalabra(i.todo, numero) ? 5 : null;
+    }
+    const inicio = ` ${frase}`;
+    let puntaje;
+    if (i.titulo.startsWith(inicio)) puntaje = 0;
+    else if (i.comienzo.startsWith(inicio)) puntaje = 1;
+    else if (i.titulo.includes(inicio)) puntaje = 2;
+    else if (terminos.every((t) => i.titulo.includes(` ${t}`))) puntaje = 3;
+    // Con una sola letra, casi todas las canciones tienen alguna palabra que empieza así.
+    else if (frase.length === 1) return null;
+    else if (i.todo.includes(inicio)) puntaje = 4;
+    else if (terminos.every((t) => i.todo.includes(` ${t}`) || t === i.numero)) puntaje = 5;
+    // En medio de una palabra, o con los espacios puestos de otra manera.
+    else if (frase.length >= 3 && i.pegado.includes(frase.replaceAll(' ', ''))) puntaje = 6;
+    else return null;
+    // Entre dos que coinciden igual, va antes la que tiene las palabras completas.
+    return puntaje * 2 + (terminos.every((t) => tienePalabra(i.todo, t)) ? 0 : 1);
+  }
+
+  parecido(i, sonidos) {
+    i.sonidos ||= [...new Set([...new Set(i.todo.trim().split(' '))].map(sonido))];
+    let total = 0;
+    for (const buscado of sonidos) {
+      const permitidas = buscado.length < 4 || /^\d/.test(buscado) ? 0 : buscado.length < 8 ? 1 : 2;
+      let menor = permitidas + 1;
+      for (const s of i.sonidos) menor = Math.min(menor, diferencias(buscado, s, permitidas));
+      if (menor > permitidas) return null;
+      total += menor;
+    }
+    return total;
+  }
+
+  /** Si [palabra], tal como está en la canción, es una de las buscadas. */
+  incluye(palabra) {
+    const p = paraBuscar(palabra);
+    return this.terminos.some((t) => p.startsWith(t));
+  }
+
+  /** La línea que conviene mostrar en la lista: la que tiene lo que se buscó o, si está en el título, la primera. */
+  lineaDe(cancion) {
+    const { terminos } = this;
+    if (!terminos.length || this.numero !== null || terminos.every((t) => cancion.indice.titulo.includes(` ${t}`))) return cancion.primeraLinea;
+    let mejor = '';
+    let mas = -1;
+    for (const cruda of cancion.letra) {
+      const linea = textoPlano(despuesDelTab(cruda)).trim();
+      const preparada = ` ${paraBuscar(linea)}`;
+      const puntos = terminos.filter((t) => preparada.includes(` ${t}`)).length * 2 + (preparada.includes(` ${this.frase}`) ? 1 : 0);
+      if (puntos > mas) { mas = puntos; mejor = linea; }
+    }
+    return (mejor.match(PALABRA) || []).some((p) => this.incluye(p)) ? mejor : cancion.primeraLinea;
+  }
+}
+
+if (typeof module !== 'undefined') module.exports = { Cancionero, Consulta, tramos, textoPlano, PALABRA };
+</script>
+  <script>'use strict';
+
+// De dónde salen los coritos: el mismo archivo que usa la app. Aquí solo se lee; nunca se cambia.
+
+const FUENTES = [
+  ORIGEN,
+  // Una copia en otro servicio, por si GitHub no atiende. Puede estar atrasada unas horas.
+  'https://cdn.jsdelivr.net/gh/m2rodri/coritos-cristianos@main/contenido/coritos.json',
+];
+
+/** La llave pública con la que la app comprueba los coritos: scripts/llave-coritos.pem. */
+const LLAVE = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIb54+sD4+/UfizXV+TwTA9UX/a58vV2wHzOLta0jOq0a4OgV9rDf/M4GXbBMe6s3Wq2tTXlry836DUEO+V1Bxg==';
+const LINEA_FIRMA = /^ *"firma": "((?:[0-9a-f]{2})+)",\n/m;
+const DEPOSITO = 'coritos-contenido';
+
+/** La firma viene en DER; el navegador la quiere como dos números de 32 bytes seguidos. */
+function firmaCruda(hexadecimal) {
+  const der = hexadecimal.match(/../g).map((par) => parseInt(par, 16));
+  const cruda = new Uint8Array(64);
+  let lugar = 2;
+  for (const fin of [32, 64]) {
+    const largo = der[lugar + 1];
+    const numero = der.slice(lugar + 2, lugar + 2 + largo).slice(-32);
+    cruda.set(numero, fin - numero.length);
+    lugar += 2 + largo;
+  }
+  return cruda;
+}
+
+async function firmaValida(texto) {
+  const linea = texto.match(LINEA_FIRMA);
+  if (!linea) return false;
+  const llave = await crypto.subtle.importKey('spki', Uint8Array.from(atob(LLAVE), (c) => c.charCodeAt(0)),
+    { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+  const firmado = new TextEncoder().encode(texto.replace(linea[0], ''));
+  return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, llave, firmaCruda(linea[1]), firmado);
+}
+
+/** Lo que quedó guardado en este celular, para abrir sin internet. */
+async function leerContenido() {
+  try {
+    const guardado = await (await caches.open(DEPOSITO)).match(FUENTES[0]);
+    return guardado ? new Cancionero(await guardado.text()) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Baja los coritos publicados. Lanza un error si no hay internet o si ninguna copia tiene la firma correcta. */
+async function bajarContenido(versionActual) {
+  let problema;
+  for (const fuente of FUENTES) {
+    try {
+      const temprano = fuente === ORIGEN ? pedidoTemprano : null;
+      if (temprano) pedidoTemprano = null;
+      const respuesta = await (temprano || pedir(fuente));
+      if (!respuesta.ok) throw new Error(`El servidor respondió ${respuesta.status}`);
+      const texto = await respuesta.text();
+      if (!await firmaValida(texto)) throw new Error('La firma no es válida');
+      const nuevo = new Cancionero(texto);
+      if (nuevo.version > versionActual) await guardarContenido(texto);
+      return nuevo;
+    } catch (error) {
+      problema = error;
+    }
+  }
+  throw problema;
+}
+
+async function guardarContenido(texto) {
+  try {
+    await (await caches.open(DEPOSITO)).put(FUENTES[0], new Response(texto));
+  } catch {
+    // Sin lugar o en modo incógnito: se ven igual, pero la próxima vez hará falta internet.
+  }
+}
+</script>
+  <script>'use strict';
+
+// Las pantallas de la app, en el navegador. Cada una se dibuja entera al abrirla; lo que cambia dentro de ella se cambia en su lugar.
+
+const AJUSTES = 'ajustes';
+const ACERCA = 'acerca';
+const PESTANA = 'pestana/';
+const LISTA = 'lista/';
+const CANCION = 'cancion/';
+const FAVORITOS = 'favoritos';
+const SIN_CORITOS = 'Todavía no hay coritos en esta sección. Cuando se agreguen, aparecerán aquí solos.';
+const TAMANO = { minimo: 70, maximo: 250, paso: 10 };
+const ENTRE_CONSULTAS_MS = 15 * 60_000;
+
+const raiz = document.getElementById('app');
+const nada = new Consulta('');
+
+// ---------- Lo que se recuerda en este celular ----------
+
+function guardar(clave, valor) {
+  try { localStorage.setItem(`coritos.${clave}`, valor); } catch { /* Sin permiso para guardar, sirve hasta cerrar. */ }
+}
+
+function leerFavoritos() {
+  try { return new Set(JSON.parse(leerGuardado('favoritos') || '[]')); } catch { return new Set(); }
+}
+
+const acotar = (n) => Math.min(TAMANO.maximo, Math.max(TAMANO.minimo, n));
+
+let cancionero = null;
+let favoritos = leerFavoritos();
+let tamano = acotar(Number(leerGuardado('tamano')) || 100);
+/** Dónde se quedó la persona: "<lista>/<canción>". */
+let marcador = leerGuardado('marcador') || '';
+let bienvenidaVista = leerGuardado('bienvenida');
+let novedades = [];
+
+const marcada = () => marcador.slice(marcador.indexOf('/') + 1);
+
+// ---------- Piezas ----------
+
+/** Un elemento con sus propiedades y lo que lleva dentro. El texto entra como texto, nunca como HTML. */
+function el(etiqueta, propiedades = {}, ...hijos) {
+  const nuevo = document.createElement(etiqueta);
+  for (const [nombre, valor] of Object.entries(propiedades)) {
+    if (valor === null || valor === undefined || valor === false) continue;
+    if (/^al[A-Z]/.test(nombre)) nuevo.addEventListener(nombre.slice(2).toLowerCase(), valor);
+    else if (nombre === 'clase') nuevo.className = valor;
+    else nuevo.setAttribute(nombre, valor === true ? '' : valor);
+  }
+  nuevo.append(...hijos.flat(9).filter((h) => h !== null && h !== undefined && h !== false));
+  return nuevo;
+}
+
+const SVG = 'http://www.w3.org/2000/svg';
+
+function dibujo(trazos, clase = 'icono', lado = 24) {
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${lado} ${lado}`);
+  svg.setAttribute('class', clase);
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [forma, relleno, grosor] of trazos) {
+    const trazo = document.createElementNS(SVG, 'path');
+    trazo.setAttribute('d', forma);
+    trazo.setAttribute('fill', relleno ? 'currentColor' : 'none');
+    trazo.setAttribute('fill-rule', 'evenodd');
+    if (grosor) {
+      trazo.setAttribute('stroke', 'currentColor');
+      trazo.setAttribute('stroke-width', grosor);
+    }
+    svg.append(trazo);
+  }
+  return svg;
+}
+
+const icono = (nombre, clase) => dibujo(DIBUJOS[nombre], clase);
+
+const boton = (nombre, descripcion, alTocar, activo = true) => el('button', {
+  clase: 'boton-icono', type: 'button', 'aria-label': descripcion, alClick: alTocar, disabled: !activo,
+}, icono(nombre));
+
+const conEstilo = (linea) => tramos(linea).map(({ texto, negrita, cursiva }) => {
+  const dentro = cursiva ? el('i', {}, texto) : texto;
+  return negrita ? el('b', {}, dentro) : dentro;
+});
+
+/** [texto] con las palabras buscadas en color. */
+function resaltado(texto, buscado) {
+  if (!buscado.terminos.length) return [texto];
+  const partes = [];
+  let desde = 0;
+  for (const palabra of texto.matchAll(PALABRA)) {
+    if (!buscado.incluye(palabra[0])) continue;
+    partes.push(texto.slice(desde, palabra.index), el('b', { clase: 'hallada' }, palabra[0]));
+    desde = palabra.index + palabra[0].length;
+  }
+  return [...partes, texto.slice(desde)];
+}
+
+const aviso = (texto) => el('p', { clase: 'vacio' }, texto);
+
+// ---------- Por dónde se anda ----------
+
+// Pantallas abiertas, de la primera a la actual, como en la app: "pestana/<id>", "lista/<id>", "cancion/<lista>/<id>"...
+// Vacía es la primera pestaña. Cada paso es uno del historial, para que el "atrás" del celular haga lo mismo que en la app.
+// [busca]: hay una búsqueda por cerrar. [numeros]: está abierto el teclado para ir a un número.
+let paso = { pila: [], n: 0, busca: false, numeros: false };
+/** Lo que se hace al terminar de retroceder en el historial, en vez de mostrar esa pantalla. */
+let despues = null;
+let retrocediendo = false;
+/** Lo que recuerda cada pantalla abierta: por dónde iba, qué se buscaba. */
+const recuerdos = new Map();
+
+const pantallaDe = (pila) => pila[pila.length - 1] || PESTANA;
+const claveDe = (pantalla) => (pantalla.startsWith(CANCION) ? CANCION : pantalla);
+
+function recuerdo(pantalla) {
+  const clave = claveDe(pantalla);
+  if (!recuerdos.has(clave)) recuerdos.set(clave, { arriba: 0, consulta: '', libro: '', marcadaVista: marcada() });
+  return recuerdos.get(clave);
+}
+
+function anotarPaso(modo, cambios) {
+  paso = { ...paso, busca: false, numeros: false, ...cambios, n: paso.n + (modo === 'push' ? 1 : 0) };
+  const ruta = paso.pila.length ? `#/${pantallaDe(paso.pila)}` : location.pathname + location.search;
+  history[`${modo}State`](paso, '', ruta);
+}
+
+/** Abre una pantalla encima de la actual. Si estaba el teclado de números, ocupa su lugar. */
+function abrir(pantalla) {
+  if (retrocediendo) return;
+  anotarPaso(paso.numeros ? 'replace' : 'push', { pila: [...paso.pila, pantalla] });
+  dibujar();
+}
+
+function retroceder(pasos = 1, luego = null) {
+  // Dos toques seguidos no pueden retroceder dos veces.
+  if (retrocediendo) return;
+  if (paso.n < pasos || pasos === 0) { luego?.(); return; }
+  retrocediendo = true;
+  despues = luego;
+  history.go(-pasos);
+}
+
+const volver = () => retroceder();
+
+function elegirSeccion(id) {
+  const pila = id === cancionero.general.id ? [] : [PESTANA + id];
+  if (pila.length && paso.n === 1 && !paso.busca) {
+    anotarPaso('replace', { pila });
+    dibujar();
+    return;
+  }
+  retroceder(paso.n, () => {
+    if (pila.length) anotarPaso('push', { pila });
+    dibujar();
+  });
+}
+
+addEventListener('popstate', (evento) => {
+  const anterior = paso;
+  paso = evento.state || { pila: [], n: 0, busca: false, numeros: false };
+  retrocediendo = false;
+  // Lo que se cierra se olvida: al entrar de nuevo, empieza desde arriba.
+  for (const pantalla of anterior.pila.slice(paso.pila.length)) recuerdos.delete(claveDe(pantalla));
+  if (anterior.busca && !paso.busca) recuerdo(pantallaDe(paso.pila)).consulta = '';
+  const pendiente = despues;
+  despues = null;
+  if (pendiente) pendiente();
+  else if (cancionero) dibujar();
+});
+
+// ---------- Listas ----------
+
+const listaFavoritas = () => new Coleccion({
+  id: FAVORITOS, nombre: 'Favoritos', canciones: cancionero.todas.filter((c) => favoritos.has(c.id)),
+});
+
+const coleccion = (id) => (id === FAVORITOS ? listaFavoritas() : cancionero.listas.find((l) => l.id === id));
+
+const abrirCancion = (lista, cancion) => abrir(`${CANCION}${lista.id}/${cancion.id}`);
+
+/** Una canción que se encontró al buscar puede ser de otro libro. */
+const abrirHallada = (lista, cancion) => abrirCancion(lista.tiene(cancion.id) ? lista : cancionero.listaDe(cancion.id), cancion);
+
+function tarjetaMarcador(lista, decirLibro) {
+  const cancion = lista.canciones.find((c) => c.id === marcada());
+  if (!cancion) return null;
+  return el('button', { clase: 'tarjeta-marcador', type: 'button', alClick: () => abrirCancion(lista, cancion) },
+    icono('marcador', 'icono azul'),
+    el('span', {},
+      el('small', {}, 'Sigue donde te quedaste'),
+      el('strong', {}, cancion.tituloCompleto),
+      decirLibro && el('small', {}, `De: ${cancion.libro || lista.titulo}`)));
+}
+
+function fila(cancion, buscado, alTocar) {
+  const buscando = buscado.terminos.length > 0;
+  const esMarcada = cancion.id === marcada();
+  const datos = [
+    (buscando || cancion.decirLibro) && cancion.origen,
+    buscando && cancion.grupo && nombreGrupo(cancion.grupo),
+  ].filter(Boolean);
+  // Sin buscar va un solo renglón, para que entren más: el libro o, dentro de un libro, el tono o el comienzo.
+  const conLinea = buscando || !datos.length || cancionero.completa;
+  return el('button', { clase: esMarcada ? 'fila marcada' : 'fila', type: 'button', 'data-id': cancion.id, alClick: alTocar },
+    el('span', { clase: 'numero' }, cancion.numero ?? '♪'),
+    el('span', { clase: 'datos' },
+      el('span', { clase: 'textos' },
+        el('span', { clase: 'titulo' }, resaltado(cancion.titulo, buscado)),
+        conLinea && el('span', { clase: 'linea' }, resaltado((!buscando && cancion.tonos[0]) || buscado.lineaDe(cancion), buscado)),
+        datos.length > 0 && el('span', { clase: 'origen' }, datos.join(' · ')),
+        esMarcada && el('span', { clase: 'aqui' }, icono('marcador'), 'Estás aquí')),
+      favoritos.has(cancion.id) && el('span', { clase: 'corazon', role: 'img', 'aria-label': 'Favorito' }, icono('favorito'))));
+}
+
+/** El buscador y, debajo, las canciones de [lista]. [encabezado] va arriba mientras no se busca. */
+function listaCanciones(lista, memoria, avisoVacio, encabezado = null) {
+  if (!lista.canciones.length) return [aviso(avisoVacio)];
+  const propias = new Set(lista.canciones.map((c) => c.id));
+  const otras = cancionero.todas.filter((c) => !propias.has(c.id));
+  const rollo = el('div', { clase: 'rollo' });
+  rollo.addEventListener('scroll', () => { memoria.arriba = rollo.scrollTop; }, { passive: true });
+
+  const campo = el('input', {
+    type: 'search', placeholder: 'Número o palabra', 'aria-label': 'Número o palabra', enterkeyhint: 'search',
+    // Sin corrector: cambiaría las palabras en quechua.
+    autocomplete: 'off', autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false',
+  });
+  campo.value = memoria.consulta;
+  const borrar = boton('cerrar', 'Borrar búsqueda', () => { campo.value = ''; buscar(); campo.focus(); });
+
+  function llenar() {
+    const buscado = new Consulta(memoria.consulta);
+    const buscando = buscado.terminos.length > 0;
+    const hallazgo = buscado.buscarEn(lista.canciones, otras);
+    borrar.hidden = !memoria.consulta;
+    const filaDe = (c) => fila(c, buscado, () => abrirHallada(lista, c));
+    const partes = [];
+    if (!hallazgo.canciones.length) {
+      partes.push(aviso(`No se encontró “${memoria.consulta.trim()}”.`));
+    } else if (buscando) {
+      if (hallazgo.deOtros) {
+        partes.push(el('h2', { clase: 'grupo' },
+          `No está en ${lista.titulo}. ${hallazgo.parecidas ? 'Quizás buscabas, de otro libro:' : 'Se encontró en otro libro:'}`));
+      } else if (hallazgo.parecidas) {
+        partes.push(el('h2', { clase: 'grupo' }, 'Quizás buscabas'));
+      }
+      partes.push(el('div', { clase: 'resultados' }, hallazgo.canciones.map(filaDe)));
+    } else {
+      partes.push(encabezado);
+      // Cada título se queda arriba mientras se recorren sus canciones.
+      let seccion;
+      let grupo;
+      for (const cancion of lista.canciones) {
+        if (!grupo || cancion.seccion !== seccion) {
+          seccion = cancion.seccion;
+          grupo = el('section', {}, seccion && el('h2', { clase: 'grupo' }, seccion));
+          partes.push(grupo);
+        }
+        grupo.append(filaDe(cancion));
+      }
+    }
+    rollo.replaceChildren(...partes.filter(Boolean));
+  }
+
+  function buscar() {
+    memoria.consulta = campo.value;
+    memoria.arriba = 0;
+    // Con "atrás" primero se deja de buscar; recién después se sale de la lista.
+    if (campo.value && !paso.busca) anotarPaso('push', { busca: true });
+    llenar();
+    rollo.scrollTop = 0;
+  }
+
+  campo.addEventListener('input', buscar);
+  campo.addEventListener('keydown', (e) => { if (e.key === 'Enter') campo.blur(); });
+  // Al recorrer los resultados, el teclado deja libre la pantalla.
+  rollo.addEventListener('touchmove', () => campo.blur(), { passive: true });
+  llenar();
+  alMostrar.push(() => {
+    rollo.scrollTop = memoria.arriba;
+    // Al volver de una letra después de pasar a otras, la lista muestra la última.
+    if (memoria.marcadaVista === marcada()) return;
+    memoria.marcadaVista = marcada();
+    const suya = rollo.querySelector('.marcada');
+    if (!suya) return;
+    const marco = rollo.getBoundingClientRect();
+    const caja = suya.getBoundingClientRect();
+    if (caja.top < marco.top + marco.height / 8 || caja.bottom > marco.bottom) rollo.scrollTop += caja.top - marco.top - marco.height / 3;
+  });
+
+  return [
+    el('div', { clase: 'busqueda' },
+      el('label', { clase: 'buscador' }, icono('buscar'), campo, borrar),
+      lista.numerada && el('button', { clase: 'boton-numeros', type: 'button', 'aria-label': 'Ir a un número', alClick: abrirNumeros }, icono('teclado'))),
+    rollo,
+  ];
+}
+
+// ---------- Ir a un número ----------
+
+const ventana = document.getElementById('numeros');
+
+function abrirNumeros() {
+  if (retrocediendo || paso.numeros) return;
+  anotarPaso('push', { busca: paso.busca, numeros: true });
+  mostrarNumeros();
+}
+
+function mostrarNumeros() {
+  const pantalla = pantallaDe(paso.pila);
+  const lista = listaALaVista(pantalla);
+  if (!lista?.numerada) { volver(); return; }
+  let numero = '';
+  const titulo = el('h2', { 'aria-live': 'polite' });
+  const detalle = el('p', { 'aria-live': 'polite' });
+  const ir = el('button', { clase: 'boton-texto', type: 'button', alClick: () => {
+    const elegida = elegidaDe();
+    if (!elegida) return;
+    if (!pantalla.startsWith(CANCION)) { abrirCancion(lista, elegida); return; }
+    retroceder(1, () => irA(lista, elegida));
+  } }, 'Ir');
+  const elegidaDe = () => lista.canciones.find((c) => String(c.numero) === numero);
+  const poner = (tecla) => {
+    numero = tecla === '⌫' ? numero.slice(0, -1) : (numero + tecla).slice(0, 4);
+    const elegida = elegidaDe();
+    titulo.textContent = numero || 'Número';
+    detalle.textContent = elegida ? elegida.titulo : numero ? 'No existe ese número' : `Escribe el número del ${lista.cada}`;
+    ir.disabled = !elegida;
+  };
+  poner('');
+  ventana.onkeydown = (e) => {
+    if (/^\d$/.test(e.key)) poner(e.key);
+    else if (e.key === 'Backspace') poner('⌫');
+    else if (e.key === 'Enter') ir.click();
+    else return;
+    e.preventDefault();
+  };
+  ventana.replaceChildren(titulo, detalle,
+    el('div', { clase: 'teclas' }, [...'123456789⌫0'].map((tecla) => el('button', {
+      type: 'button', 'aria-label': tecla === '⌫' ? 'Borrar' : null, alClick: () => poner(tecla),
+    }, tecla))),
+    el('div', { clase: 'acciones' }, el('button', { clase: 'boton-texto', type: 'button', alClick: volver }, 'Cancelar'), ir));
+  if (!ventana.open) ventana.showModal();
+}
+
+// Con "atrás" o tocando afuera se cierra igual que con "Cancelar".
+ventana.addEventListener('cancel', (e) => { e.preventDefault(); volver(); });
+// Algunos navegadores cierran la ventana sin preguntar.
+ventana.addEventListener('close', () => { if (paso.numeros) volver(); });
+ventana.addEventListener('click', (e) => { if (e.target === ventana) volver(); });
+
+// ---------- Una canción ----------
+
+/** La letra con sus marcas ("*", "Coro:") en un margen aparte, como en el libro. */
+function letra(lineas) {
+  const estrofas = [[]];
+  for (const linea of lineas) {
+    if (linea === '') estrofas.push([]); else estrofas[estrofas.length - 1].push(linea);
+  }
+  return estrofas.filter((e) => e.length).map((estrofa) => {
+    // El margen es tan ancho como la marca más larga de la estrofa.
+    const marca = Math.max(1, ...estrofa.map((l) => (l.includes('\t') ? textoPlano(l.slice(0, l.indexOf('\t'))).length : 0)));
+    const caja = el('div', { clase: 'estrofa' }, estrofa.map((linea) => {
+      if (!linea.includes('\t')) return el('p', {}, conEstilo(linea));
+      const margen = linea.slice(0, linea.indexOf('\t'));
+      return el('p', { clase: 'con-margen' },
+        el('span', { clase: margen.includes('Coro') ? 'margen coro' : 'margen' }, conEstilo(margen)),
+        el('span', { clase: 'verso' }, conEstilo(linea.slice(linea.indexOf('\t') + 1))));
+    }));
+    caja.style.setProperty('--margen', `${0.6 + 0.5 * marca}em`);
+    return caja;
+  });
+}
+
+let sonando = null;
+
+function callar() {
+  if (sonando) sonando.pause();
+  sonando = null;
+}
+
+function barraAudio(url) {
+  const dice = el('span', {}, url ? 'Escuchar' : 'Audio no disponible');
+  const redondo = el('span', { clase: 'redondo' }, icono('reproducir'));
+  const barra = el('button', { clase: 'audio', type: 'button', disabled: !url }, redondo, dice);
+  if (!url) return barra;
+  let audio = null;
+  const estado = (texto, dibujoNuevo = 'reproducir') => { dice.textContent = texto; redondo.replaceChildren(icono(dibujoNuevo)); };
+  barra.addEventListener('click', () => {
+    if (sonando && sonando === audio) { callar(); return; }
+    callar();
+    if (!audio || audio.error) {
+      audio = new Audio(url);
+      audio.addEventListener('playing', () => estado('Pausar', 'pausa'));
+      audio.addEventListener('pause', () => { if (!audio.error) estado('Escuchar'); });
+      audio.addEventListener('ended', callar);
+    }
+    sonando = audio;
+    estado('Cargando el audio…');
+    const este = audio;
+    este.play().catch((error) => {
+      if (error.name === 'AbortError') return;
+      if (sonando === este) sonando = null;
+      estado('No se pudo reproducir. Revisa tu conexión a internet.');
+    });
+  });
+  return barra;
+}
+
+function hoja(cancion) {
+  if (!cancion) return el('div', { clase: 'hoja', inert: true });
+  const clase = cancion.tipoDeLibro ? 'letra del-libro' : 'letra';
+  return el('div', { clase: 'hoja' },
+    cancion.origen && el('p', { clase: 'origen' }, cancion.origen),
+    cancion.comoHimnario
+      ? [
+        barraAudio(cancion.audio),
+        el('div', { clase: `himno ${clase}` },
+          cancion.tonos.map((t) => el('p', { clase: 'tono' }, t)),
+          el('hr'),
+          el('div', { clase: 'versos' }, letra(cancion.soloLetra)),
+          cancion.autor && el('p', { clase: 'autor' }, cancion.autor)),
+      ]
+      : el('div', { clase: `recuadro ${clase}` }, dibujo(DIBUJOS.hojas, 'hojas', 200), letra(cancion.letra)));
+}
+
+function irA(lista, cancion) {
+  const pila = [...paso.pila.slice(0, -1), `${CANCION}${lista.id}/${cancion.id}`];
+  anotarPaso('replace', { pila });
+  dibujar();
+}
+
+function botonesTamano(alCambiar = () => {}) {
+  const dice = el('span', { clase: 'porcentaje', 'aria-live': 'polite' });
+  const cambiar = (diferencia) => {
+    tamano = acotar(tamano + diferencia);
+    guardar('tamano', tamano);
+    pintar();
+    alCambiar();
+  };
+  const menos = el('button', { clase: 'boton-tamano', type: 'button', 'aria-label': 'Letra más chica', alClick: () => cambiar(-TAMANO.paso) }, 'A−');
+  const mas = el('button', { clase: 'boton-tamano', type: 'button', 'aria-label': 'Letra más grande', alClick: () => cambiar(TAMANO.paso) }, 'A+');
+  function pintar() {
+    dice.textContent = `${tamano} %`;
+    menos.disabled = tamano <= TAMANO.minimo;
+    mas.disabled = tamano >= TAMANO.maximo;
+    document.documentElement.style.setProperty('--tamano', tamano / 100);
+  }
+  pintar();
+  return [menos, dice, mas];
+}
+
+let cancionAnterior = null;
+
+function pantallaCancion(pantalla) {
+  const [origen, id] = pantalla.slice(CANCION.length).split('/');
+  const lista = coleccion(origen) || cancionero.listaDe(id);
+  // Con el número que tiene en esa lista. Puede faltar si se le acaba de quitar el corazón.
+  const posicion = lista.canciones.findIndex((c) => c.id === id);
+  const cancion = lista.canciones[posicion] || cancionero.todas.find((c) => c.id === id);
+  if (!cancion) return null;
+  marcador = `${origen}/${id}`;
+  guardar('marcador', marcador);
+  const anterior = posicion < 0 ? null : lista.canciones[posicion - 1];
+  const siguiente = posicion < 0 ? null : lista.canciones[posicion + 1];
+
+  const corazon = boton('favorito_borde', '', () => {
+    if (favoritos.has(id)) favoritos.delete(id); else favoritos.add(id);
+    guardar('favoritos', JSON.stringify([...favoritos]));
+    pintarCorazon();
+  });
+  function pintarCorazon() {
+    const es = favoritos.has(id);
+    corazon.replaceChildren(icono(es ? 'favorito' : 'favorito_borde'));
+    corazon.setAttribute('aria-label', es ? 'Quitar de favoritos' : 'Agregar a favoritos');
+  }
+  pintarCorazon();
+
+  const central = hoja(cancion);
+  const tira = el('div', { clase: 'tira' }, hoja(anterior), central, hoja(siguiente));
+  for (const lado of [tira.firstChild, tira.lastChild]) {
+    lado.inert = true;
+    lado.setAttribute('aria-hidden', 'true');
+  }
+  deslizable(tira, anterior && (() => irA(lista, anterior)), siguiente && (() => irA(lista, siguiente)));
+
+  const memoria = recuerdo(pantalla);
+  if (memoria.id !== id) Object.assign(memoria, { id, arriba: 0 });
+  central.addEventListener('scroll', () => { memoria.arriba = central.scrollTop; }, { passive: true });
+  alMostrar.push(() => { central.scrollTop = memoria.arriba; });
+
+  const visor = el('div', { clase: 'visor' }, tira);
+  const cambioDeGrupo = cancionAnterior && cancionAnterior.lista === lista.id && cancion.seccion && cancion.seccion !== cancionAnterior.cancion.seccion;
+  if (cambioDeGrupo) {
+    // En el mismo libro basta con decir el año.
+    const grupo = cancion.grupo && nombreGrupo(cancion.grupo);
+    const corto = grupo && cancion.libro === cancionAnterior.cancion.libro && cancion.seccion.endsWith(grupo);
+    visor.append(el('p', { clase: 'otro-grupo' }, corto ? grupo : cancion.seccion));
+  }
+  cancionAnterior = { lista: lista.id, cancion };
+
+  return marco(cancion.tituloCompleto, {
+    subtitulo: cancion.grupo && nombreGrupo(cancion.grupo),
+    acciones: [lista.numerada && boton('teclado', 'Ir a un número', abrirNumeros), corazon],
+    abajo: el('footer', { clase: 'barra-cancion' },
+      el('div', { clase: 'pasar' },
+        boton('anterior', 'Anterior', () => irA(lista, anterior), !!anterior),
+        el('button', { clase: 'boton-texto', type: 'button', 'aria-label': 'Volver a la lista', alClick: volver },
+          icono('lista'), posicion < 0 ? '' : `${posicion + 1} de ${lista.canciones.length}`),
+        boton('siguiente', 'Siguiente', () => irA(lista, siguiente), !!siguiente)),
+      el('div', { clase: 'tamanos' }, botonesTamano())),
+  }, visor);
+}
+
+// En una computadora, también con las flechas del teclado.
+addEventListener('keydown', (e) => {
+  const boton = { ArrowLeft: 'Anterior', ArrowRight: 'Siguiente' }[e.key];
+  if (!boton || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector('dialog[open]')) return;
+  document.querySelector(`.pasar [aria-label=${boton}]:not(:disabled)`)?.click();
+});
+
+/** Pasa a otra canción deslizando hacia los costados. Hacia arriba y abajo se ocupa el navegador. */
+function deslizable(tira, alAnterior, alSiguiente) {
+  let inicio = null;
+  let corrido = 0;
+  let yendo = false;
+  const mover = (x) => { tira.style.transform = `translateX(calc(-100% / 3 + ${x}px))`; };
+  const soltar = (cancelado) => {
+    if (!inicio) return;
+    const veloz = Math.abs(corrido) / Math.max(1, performance.now() - inicio.hora) > 0.4 && Math.abs(corrido) > 30;
+    const ancho = tira.clientWidth / 3;
+    const alIr = corrido > 0 ? alAnterior : alSiguiente;
+    inicio = null;
+    if (!yendo) return;
+    tira.classList.add('suelta');
+    if (!cancelado && alIr && (veloz || Math.abs(corrido) > ancho / 3)) {
+      mover(corrido > 0 ? ancho : -ancho);
+      setTimeout(() => { if (tira.isConnected) alIr(); }, 190);
+    } else {
+      yendo = false;
+      mover(0);
+    }
+  };
+  tira.addEventListener('pointerdown', (e) => {
+    if (yendo || !e.isPrimary || e.pointerType === 'mouse') return;
+    tira.classList.remove('suelta');
+    inicio = { x: e.clientX, y: e.clientY, hora: performance.now() };
+    corrido = 0;
+  });
+  tira.addEventListener('pointermove', (e) => {
+    if (!inicio || !e.isPrimary) return;
+    const x = e.clientX - inicio.x;
+    if (!yendo) {
+      if (Math.abs(x) < 10 || Math.abs(x) < Math.abs(e.clientY - inicio.y)) return;
+      yendo = true;
+      tira.setPointerCapture(e.pointerId);
+    }
+    // En la primera y la última cede un poco, para que se note que no hay más.
+    corrido = (x > 0 ? alAnterior : alSiguiente) ? x : x / 4;
+    mover(corrido);
+  });
+  tira.addEventListener('pointerup', () => soltar(false));
+  tira.addEventListener('pointercancel', () => soltar(true));
+}
+
+// ---------- Las otras pantallas ----------
+
+function menu() {
+  const seccion = [...paso.pila].reverse().find((p) => p.startsWith(PESTANA))?.slice(PESTANA.length);
+  // Ajustes y "Acerca de la app" no son parte de ninguna sección.
+  const actual = paso.pila.includes(AJUSTES) ? null : seccion || cancionero.general.id;
+  const uno = (id, nombre, comun, lleno, propio) => {
+    const elegida = id === actual;
+    const suyo = propio ? dibujo([[elegida ? propio.lleno : propio.dibujo, elegida, 1.8]]) : icono(elegida ? lleno : comun);
+    return el('button', { type: 'button', 'aria-current': elegida ? 'page' : null, alClick: () => elegirSeccion(id) },
+      el('span', { clase: 'pastilla' }, suyo), el('span', { clase: 'nombre' }, nombre));
+  };
+  return el('nav', { clase: 'menu', 'aria-label': 'Secciones' },
+    cancionero.secciones.map((s) => {
+      const dibujoDe = s.aparte ? 'quechua' : s.albumes ? 'album' : 'libro';
+      return uno(s.id, s.nombre, dibujoDe, `${dibujoDe}_lleno`, s.icono);
+    }),
+    uno(FAVORITOS, 'Favoritos', 'favorito_borde', 'favorito'));
+}
+
+/** Una pantalla con su barra arriba, que tiene la flecha para volver. */
+function marco(titulo, { subtitulo = null, acciones = [], abajo = menu() } = {}, ...contenido) {
+  return [
+    el('header', { clase: 'barra' },
+      boton('atras', 'Volver', volver),
+      el('div', { clase: subtitulo ? 'titulos con-subtitulo' : 'titulos' }, el('h1', {}, titulo), subtitulo && el('p', {}, subtitulo)),
+      acciones),
+    el('main', {}, contenido),
+    abajo,
+  ];
+}
+
+/** El libro elegido en una sección con varios, como la de quechua. */
+const libroElegido = (seccion, memoria) => seccion.albumes.find((l) => l.id === memoria.libro) || seccion.albumes[0];
+
+/** La lista de canciones que se está viendo, o en la que está la canción. */
+function listaALaVista(pantalla) {
+  if (pantalla.startsWith(CANCION)) {
+    const [origen, id] = pantalla.slice(CANCION.length).split('/');
+    return coleccion(origen) || cancionero.listaDe(id);
+  }
+  if (pantalla.startsWith(LISTA)) return coleccion(pantalla.slice(LISTA.length));
+  const seccion = coleccion(pantalla.slice(PESTANA.length)) || cancionero.general;
+  return seccion.aparte ? libroElegido(seccion, recuerdo(pantalla)) : seccion;
+}
+
+function pantallaSeccion(pantalla) {
+  const id = pantalla.slice(PESTANA.length);
+  const seccion = id ? coleccion(id) : cancionero.general;
+  if (!seccion) return null;
+  const memoria = recuerdo(pantalla);
+  const abierto = seccion.aparte ? libroElegido(seccion, memoria) : seccion;
+  let contenido;
+  if (seccion.aparte) {
+    contenido = [
+      seccion.albumes.length > 1 && el('div', { clase: 'libros' }, seccion.albumes.map((libro) => el('button', {
+        type: 'button',
+        'aria-pressed': String(libro === abierto),
+        alClick: () => {
+          if (libro === abierto || retrocediendo) return;
+          memoria.libro = libro.id;
+          dibujar();
+        },
+      }, libro.clase))),
+      // Cada libro recuerda por dónde iba.
+      abierto ? listaCanciones(abierto, memoriaDeLibro(memoria, abierto), SIN_CORITOS) : aviso(SIN_CORITOS),
+    ];
+  } else if (seccion.albumes) {
+    const rollo = el('div', { clase: 'rollo albumes' }, seccion.albumes.map((album) => el('button', {
+      clase: 'album', type: 'button', alClick: () => abrir(LISTA + album.id),
+    }, el('span', {}, el('strong', {}, album.nombre), album.detalle && el('span', { clase: 'detalle' }, album.detalle)),
+    album.total > 0 && el('b', {}, album.total))));
+    rollo.addEventListener('scroll', () => { memoria.arriba = rollo.scrollTop; }, { passive: true });
+    alMostrar.push(() => { rollo.scrollTop = memoria.arriba; });
+    contenido = [seccion.albumes.length ? rollo : aviso('Todavía no hay álbumes. Cuando se agreguen, aparecerán aquí solos.')];
+  } else if (id === FAVORITOS) {
+    contenido = listaCanciones(seccion, memoria, 'Toca el corazón de un corito para guardarlo aquí.');
+  } else {
+    // Se vuelve a la lista en la que estaba, si la canción sigue en ella.
+    const origen = coleccion(marcador.slice(0, marcador.indexOf('/')));
+    const suya = origen?.tiene(marcada()) ? origen : cancionero.listaDe(marcada());
+    contenido = listaCanciones(seccion, memoria, SIN_CORITOS, tarjetaMarcador(suya, true));
+  }
+  return [
+    el('header', { clase: 'portada' },
+      el('div', {}, el('h1', {}, seccion.titulo), el('p', {}, (abierto || seccion).cuantas)),
+      boton('ajustes', 'Ajustes', () => abrir(AJUSTES))),
+    el('main', {}, contenido),
+    menu(),
+  ];
+}
+
+function memoriaDeLibro(memoria, libro) {
+  memoria.libros ||= {};
+  const suya = memoria.libros[libro.id] ||= { arriba: 0, consulta: '', marcadaVista: marcada() };
+  // "Atrás" olvida la búsqueda de la sección: aquí está la de cada libro.
+  if (!paso.busca && !paso.numeros) suya.consulta = '';
+  return suya;
+}
+
+function pantallaLista(pantalla) {
+  const lista = coleccion(pantalla.slice(LISTA.length));
+  if (!lista) return null;
+  return marco(lista.nombre, {}, listaCanciones(lista, recuerdo(pantalla), SIN_CORITOS, tarjetaMarcador(lista, false)));
+}
+
+function pantallaAjustes() {
+  const actual = leerGuardado('tema') || 'CLARO';
+  const temas = [['CLARO', 'Blanco'], ['OSCURO', 'Oscuro'], ['AUTOMATICO', 'Automático']];
+  return marco('Ajustes', {}, el('div', { clase: 'rollo ajustes' },
+    el('h2', {}, 'Tema'),
+    el('div', { role: 'radiogroup', 'aria-label': 'Tema' }, temas.map(([valor, nombre]) => {
+      const punto = el('input', { type: 'radio', name: 'tema', value: valor, checked: valor === actual });
+      punto.addEventListener('change', () => { guardar('tema', valor); pintarTema(); });
+      return el('label', { clase: 'opcion' }, punto, nombre);
+    })),
+    el('hr'),
+    el('h2', {}, 'Tamaño de la letra'),
+    el('div', { clase: 'tamanos juntos' }, botonesTamano()),
+    el('p', { clase: 'muestra' }, 'Así se verá la letra'),
+    el('hr'),
+    el('h2', {}, 'Coritos nuevos'),
+    el('p', { clase: 'suave' }, 'Los coritos nuevos llegan solos cuando hay internet.'),
+    el('button', { clase: 'boton-borde', type: 'button', alClick: refrescar }, 'Buscar coritos nuevos'),
+    el('hr'),
+    // En iPhone no se puede instalar.
+    !/iPhone|iPad|iPod/.test(navigator.userAgent) && el('a', { clase: 'enlace', href: 'descargar.html' },
+      'Descargar la app para Android', icono('siguiente')),
+    el('button', { clase: 'enlace', type: 'button', alClick: () => abrir(ACERCA) }, 'Acerca de la app', icono('siguiente'))));
+}
+
+function pantallaAcerca() {
+  return marco('Acerca de la app', {}, el('div', { clase: 'rollo acerca' },
+    el('img', { src: 'icono-192.png', alt: '', width: 104, height: 104 }),
+    el('h2', { clase: 'nombre-app' }, 'Coritos Taquiycuna'),
+    el('p', { clase: 'suave' }, 'Versión web'),
+    cancionero.presentacion.map((ficha) => el('section', {},
+      ficha.titulo && el('h2', {}, ficha.titulo),
+      el('div', { clase: ficha.centrada ? 'ficha centrada' : 'ficha' }, ficha.texto.map((p) => el('p', {}, conEstilo(p))))))));
+}
+
+// ---------- Dibujar ----------
+
+/** Lo que se hace apenas la pantalla nueva está puesta, como volver a donde estaba la lista. */
+let alMostrar = [];
+
+function dibujar() {
+  const pantalla = pantallaDe(paso.pila);
+  callar();
+  alMostrar = [];
+  if (!pantalla.startsWith(CANCION)) cancionAnterior = null;
+  let partes = null;
+  if (pantalla === AJUSTES) partes = pantallaAjustes();
+  else if (pantalla === ACERCA) partes = pantallaAcerca();
+  else if (pantalla.startsWith(CANCION)) partes = pantallaCancion(pantalla);
+  else if (pantalla.startsWith(LISTA)) partes = pantallaLista(pantalla);
+  else if (pantalla.startsWith(PESTANA)) partes = pantallaSeccion(pantalla);
+  if (!partes) {
+    // Un enlace viejo o una canción que se quitó: se muestra el inicio.
+    anotarPaso('replace', { pila: [] });
+    dibujar();
+    return;
+  }
+  raiz.className = pantalla.startsWith(CANCION) ? 'en-cancion' : '';
+  raiz.replaceChildren(...partes.filter(Boolean));
+  for (const hacer of alMostrar) hacer();
+  if (paso.numeros) mostrarNumeros(); else if (ventana.open) ventana.close();
+  avisar();
+}
+
+const anuncio = document.getElementById('anuncio');
+
+/** La bienvenida y los coritos nuevos esperan a que se salga de la letra, para no taparla mientras se canta. */
+function avisar() {
+  if (anuncio.open || pantallaDe(paso.pila).startsWith(CANCION) || paso.numeros) return;
+  const { bienvenida } = cancionero;
+  if (bienvenida?.id && bienvenida.id !== bienvenidaVista) {
+    anuncio.onclose = () => { bienvenidaVista = bienvenida.id; guardar('bienvenida', bienvenida.id); setTimeout(avisar); };
+    anuncio.className = 'bienvenida';
+    anuncio.replaceChildren(
+      el('img', { src: 'icono-192.png', alt: '', width: 76, height: 76 }),
+      el('h2', {}, bienvenida.titulo),
+      bienvenida.texto.map((p) => el('p', {}, conEstilo(p))).reduce((caja, p) => { caja.append(p); return caja; }, el('div')),
+      el('button', { clase: 'boton-lleno', type: 'button', alClick: () => anuncio.close() }, bienvenida.boton || 'Empezar'));
+    anuncio.showModal();
+  } else if (novedades.length) {
+    const total = novedades.reduce((suma, l) => suma + l.canciones.length, 0);
+    anuncio.onclose = () => { novedades = []; };
+    anuncio.className = '';
+    anuncio.replaceChildren(
+      el('h2', {}, total === 1 ? 'Se agregó 1 corito' : `Se agregaron ${total} coritos`),
+      el('div', { clase: 'nuevos' }, novedades.map((l) => [el('b', {}, l.nombre), ...l.canciones.map((c) => el('p', {}, `• ${c.titulo}`))]).flat()),
+      el('div', { clase: 'acciones' }, el('button', { clase: 'boton-texto', type: 'button', alClick: () => anuncio.close() }, 'Entendido')));
+    anuncio.showModal();
+  }
+}
+
+const globo = document.getElementById('globo');
+let relojGlobo = 0;
+
+function decir(texto) {
+  globo.textContent = texto;
+  globo.classList.add('visible');
+  clearTimeout(relojGlobo);
+  relojGlobo = setTimeout(() => globo.classList.remove('visible'), 2500);
+}
+
+// ---------- Coritos nuevos ----------
+
+let busquedaEnCurso = null;
+let ultimaConsulta = 0;
+
+/** Trae lo publicado. Responde si cambió algo; lanza un error si no se pudo. */
+function actualizar() {
+  busquedaEnCurso ||= (async () => {
+    try {
+      const nuevo = await bajarContenido(cancionero?.version ?? 0);
+      ultimaConsulta = Date.now();
+      if (cancionero && nuevo.version <= cancionero.version) return false;
+      if (cancionero) novedades = novedades.concat(nuevo.nuevasDesde(cancionero));
+      mostrar(nuevo);
+      return true;
+    } finally {
+      busquedaEnCurso = null;
+    }
+  })();
+  return busquedaEnCurso;
+}
+
+function mostrar(nuevo) {
+  const primera = !cancionero;
+  const cambiar = () => {
+    cancionero = nuevo;
+    dibujar();
+    // Deja listo el buscador antes de que se escriba la primera letra.
+    setTimeout(() => cancionero.todas.forEach((c) => c.indice), 300);
+  };
+  const campo = document.activeElement;
+  // Mientras se escribe en el buscador o se pasa de canción no se cambia nada.
+  if (!primera && campo?.type === 'search') campo.addEventListener('blur', () => setTimeout(cambiar), { once: true });
+  else if (!primera && (retrocediendo || document.querySelector('.tira.suelta'))) setTimeout(cambiar, 400);
+  else cambiar();
+}
+
+const circulo = document.getElementById('circulo');
+let refrescando = false;
+
+/** Busca coritos nuevos porque la persona lo pidió, y le dice qué pasó. */
+async function refrescar() {
+  if (refrescando) return;
+  refrescando = true;
+  circulo.style.transform = '';
+  circulo.classList.add('girando');
+  try {
+    const cambio = await actualizar();
+    decir(novedades.length ? 'Llegaron coritos nuevos' : cambio ? 'Coritos actualizados' : 'Ya tienes todos los coritos');
+  } catch {
+    decir('Sin conexión a internet');
+  }
+  refrescando = false;
+  circulo.classList.remove('girando');
+}
+
+// Deslizar hacia abajo, con la lista arriba del todo, busca coritos nuevos.
+let tiron = null;
+raiz.addEventListener('touchstart', (e) => {
+  const rollo = e.target.closest('.rollo, .hoja');
+  tiron = rollo && rollo.scrollTop <= 0 && e.touches.length === 1 && !refrescando
+    ? { x: e.touches[0].clientX, y: e.touches[0].clientY, largo: 0, rollo } : null;
+}, { passive: true });
+raiz.addEventListener('touchmove', (e) => {
+  if (!tiron) return;
+  const y = e.touches[0].clientY - tiron.y;
+  // Si empezó hacia arriba o hacia un costado, es otra cosa.
+  if (e.touches.length > 1 || (!tiron.largo && (y < 0 || Math.abs(e.touches[0].clientX - tiron.x) > y)) || tiron.rollo.scrollTop > 0) {
+    tiron = null;
+    circulo.style.transform = '';
+    return;
+  }
+  tiron.largo = y;
+  if (y > 12) circulo.style.transform = `translate(-50%, ${Math.min(y / 2, 90) - 60}px) rotate(${y * 2}deg)`;
+}, { passive: true });
+for (const fin of ['touchend', 'touchcancel']) {
+  raiz.addEventListener(fin, () => {
+    const largo = tiron?.largo ?? 0;
+    tiron = null;
+    if (refrescando) return;
+    circulo.style.transform = '';
+    if (fin === 'touchend' && largo > 130) refrescar();
+  }, { passive: true });
+}
+
+const consultarSiToca = () => {
+  if (document.visibilityState === 'visible' && Date.now() - ultimaConsulta > ENTRE_CONSULTAS_MS) actualizar().catch(() => {});
+};
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') callar();
+  else if (cancionero) consultarSiToca();
+});
+// Con una parte al azar, para que no pregunten todos a la vez.
+setInterval(consultarSiToca, ENTRE_CONSULTAS_MS + Math.random() * 5 * 60_000);
+
+// ---------- Empezar ----------
+
+async function empezar() {
+  raiz.className = 'cargando';
+  raiz.replaceChildren(el('img', { src: 'icono-192.png', alt: '', width: 104, height: 104 }), el('p', { role: 'status' }, 'Cargando los coritos…'));
+  const guardado = await leerContenido();
+  if (guardado) {
+    mostrar(guardado);
+    actualizar().catch(() => {});
+    return;
+  }
+  try {
+    await actualizar();
+  } catch {
+    raiz.replaceChildren(
+      el('p', { role: 'status' }, 'No se pudieron cargar los coritos. Revisa tu conexión a internet.'),
+      el('button', { clase: 'boton-lleno', type: 'button', alClick: empezar }, 'Intentar otra vez'));
+  }
+}
+
+addEventListener('online', () => {
+  if (cancionero) consultarSiToca();
+  else if (!busquedaEnCurso) empezar();
+});
+
+if (history.state?.pila) {
+  paso = history.state;
+  // Lo que se buscaba no se recuerda al recargar.
+} else {
+  // Si se entró con el enlace de una canción, "atrás" lleva al inicio.
+  let enlace = '';
+  try { enlace = decodeURIComponent(location.hash.replace(/^#\/?/, '')); } catch { /* Un enlace mal escrito abre el inicio. */ }
+  anotarPaso('replace', { pila: [] });
+  if (enlace) anotarPaso('push', { pila: [enlace] });
+}
+document.documentElement.style.setProperty('--tamano', tamano / 100);
+empezar();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
 </body>
 </html>

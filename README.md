@@ -10,11 +10,12 @@ La página para descargar la app está en https://mrxapps.github.io/coritos/desc
 
 - **No tiene coritos propios**: lee `contenido/coritos.json` de ese repositorio, el mismo archivo que baja la app, y comprueba la
   misma firma. Solo lo lee, nunca lo cambia. Un corito nuevo llega solo a las dos, con unos 5 minutos de demora.
-- `cancionero.js` lee los coritos y busca (es `Cancionero.kt` y `Busqueda.kt`), `contenido.js` los baja y los guarda en el celular,
+- `cancionero.js` lee los coritos y busca (es `Cancionero.kt` y `Busqueda.kt`), `pedido.js` y `contenido.js` los bajan y los guardan en el celular,
   `app.js` dibuja las pantallas, `dibujos.js` son los íconos y `sw.js` hace que abra sin internet.
 - Los favoritos y los ajustes quedan en cada navegador. No hay cuentas ni se manda nada a ningún lado.
-- **Después de cambiar cualquier archivo de la web**: `node pruebas/version.cjs`. Sin eso, los celulares siguen con la versión guardada.
-- Para probar: `node pruebas/version.cjs --revisar`, `node pruebas/datos.cjs ruta/a/coritos.json` y, con Playwright,
+- **Después de cambiar cualquier archivo de la web**: `node armar.cjs`. Junta todo en `index.html`, para que abra rápido con internet
+  lento, y cambia la versión, para que los celulares la bajen. `index.html` no se edita a mano: se edita `plantilla.html`.
+- Para probar: `node armar.cjs --revisar`, `node pruebas/datos.cjs ruta/a/coritos.json` y, con Playwright,
   `node pruebas/web.cjs ruta/a/coritos.json` y `node pruebas/tamanos.cjs ruta/a/coritos.json` (celulares, tablets y computadoras).
 
 ## La página de descarga
