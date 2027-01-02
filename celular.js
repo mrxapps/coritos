@@ -17,7 +17,7 @@ function reconocer(navegador) {
 // Dentro de Facebook y otras apps: le pide a Android que abra esta página en Chrome, sola y también con el botón.
 // Va en un marco escondido para que, si la app lo bloquea, la página se siga viendo.
 function salirAChrome() {
-  var enChrome = 'intent://mrxapps.github.io/coritos/#Intent;scheme=https;action=android.intent.action.VIEW;' +
+  var enChrome = 'intent://mrxapps.github.io/coritos/descargar.html#Intent;scheme=https;action=android.intent.action.VIEW;' +
     'category=android.intent.category.BROWSABLE;package=com.android.chrome;end';
   document.querySelector('.boton').href = enChrome;
   var marco = document.createElement('iframe');
