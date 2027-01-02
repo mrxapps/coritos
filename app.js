@@ -246,7 +246,7 @@ function listaCanciones(lista, memoria, avisoVacio, encabezado = null) {
       } else if (hallazgo.parecidas) {
         partes.push(el('h2', { clase: 'grupo' }, 'Quizás buscabas'));
       }
-      partes.push(...hallazgo.canciones.map(filaDe));
+      partes.push(el('div', { clase: 'resultados' }, hallazgo.canciones.map(filaDe)));
     } else {
       partes.push(encabezado);
       // Cada título se queda arriba mientras se recorren sus canciones.
@@ -513,6 +513,13 @@ function pantallaCancion(pantalla) {
       el('div', { clase: 'tamanos' }, botonesTamano())),
   }, visor);
 }
+
+// En una computadora, también con las flechas del teclado.
+addEventListener('keydown', (e) => {
+  const boton = { ArrowLeft: 'Anterior', ArrowRight: 'Siguiente' }[e.key];
+  if (!boton || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector('dialog[open]')) return;
+  document.querySelector(`.pasar [aria-label=${boton}]:not(:disabled)`)?.click();
+});
 
 /** Pasa a otra canción deslizando hacia los costados. Hacia arriba y abajo se ocupa el navegador. */
 function deslizable(tira, alAnterior, alSiguiente) {

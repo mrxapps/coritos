@@ -2,7 +2,7 @@
 
 // Guarda la web en el celular para que abra sin internet. Los coritos los guarda contenido.js.
 // VERSION sale de los archivos: la escribe `node pruebas/version.cjs`. Con otra, los celulares bajan la web de nuevo, solos y sin avisos.
-const VERSION = 'a9e2438168';
+const VERSION = '6e4513004d';
 const DEPOSITO = `coritos-web-${VERSION}`;
 const ARCHIVOS = [
   './', 'estilo-app.css', 'tema.js', 'dibujos.js', 'cancionero.js', 'contenido.js', 'app.js', 'manifiesto.json', 'icono-192.png',

@@ -35,10 +35,10 @@ hr { width: 100%; height: 1px; margin: 12px 0 0; border: 0; background: var(--li
 .azul { color: var(--azul); }
 .suave { color: var(--suave); }
 
-/* En una computadora queda como un celular ancho, en el medio. */
+/* En un monitor grande queda en el medio. */
 #app {
   display: flex; flex-direction: column;
-  width: 100%; max-width: 640px; height: 100vh; height: 100dvh; margin: 0 auto;
+  width: 100%; max-width: 1400px; height: 100vh; height: 100dvh; margin: 0 auto;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
   background: var(--fondo);
 }
@@ -173,6 +173,9 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .ficha:first-child { margin-top: 20px; }
 .centrada { text-align: center; }
 
+.ajustes > *, .acerca > section { max-width: 640px; }
+.acerca > section { margin: 0 auto; }
+
 /* Ventanas */
 dialog { width: min(340px, calc(100vw - 48px)); max-height: 85%; padding: 24px; overflow: auto; border: 0; border-radius: 28px; background: var(--caja-3); color: var(--texto); }
 dialog::backdrop { background: #0008; }
@@ -199,3 +202,65 @@ dialog p { color: var(--suave); }
 #circulo.girando { transform: translate(-50%, 70px); }
 #circulo.girando::after { animation: gira .8s linear infinite; }
 @keyframes gira { to { transform: rotate(1turn); } }
+
+/* Con más ancho, las listas van en columnas. */
+@media (min-width: 568px) {
+  .rollo > section, .resultados { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); align-content: start; }
+  .rollo > section > .grupo { grid-column: 1 / -1; }
+  .fila { align-items: stretch; }
+  .numero { align-self: center; }
+  .albumes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; align-content: start; }
+  .album { margin: 0; }
+  /* La letra queda en el medio, de un ancho cómodo de leer. */
+  .hoja { padding-inline: max(16px, calc((min(100vw, 1400px) - 760px) / 2)); }
+}
+@media (min-width: 1000px) {
+  .rollo > section, .resultados { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+}
+
+/* Computadoras, tablets y celulares echados: el menú va al costado. */
+@media (min-width: 840px), (orientation: landscape) and (max-height: 500px) {
+  #app:not(.cargando) { display: grid; grid-template: auto minmax(0, 1fr) auto / auto minmax(0, 1fr); padding-bottom: env(safe-area-inset-bottom); }
+  #app > * { grid-column: 2; }
+  #app > header { grid-row: 1; }
+  #app > main { grid-row: 2; }
+  #app > .menu { grid-area: 1 / 1 / 4 / 2; }
+  .menu { flex-direction: column; justify-content: center; gap: 12px; width: 104px; padding: 8px 4px; }
+  .menu button { flex: none; }
+  #app.en-cancion > * { grid-column: 1 / 3; }
+  #app.en-cancion > footer { grid-row: 3; }
+  .busqueda, .libros, .tarjeta-marcador { width: calc(100% - 32px); max-width: 640px; }
+  .busqueda { width: 100%; max-width: 672px; }
+  .barra-cancion { display: flex; align-items: center; justify-content: center; gap: 48px; }
+  .pasar { flex: 0 1 340px; border: 0; }
+  .tamanos { gap: 12px; }
+}
+
+/* Celular echado: todo más bajito, para que entre más letra. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .barra { min-height: 48px; padding-block: 0; }
+  .portada { padding-block: 4px 0; }
+  .portada h1 { font-size: 22px; line-height: 26px; }
+  .portada p { line-height: 16px; }
+  .busqueda { padding-block: 4px; }
+  .buscador, .boton-numeros { height: 48px; }
+  .boton-numeros { width: 48px; }
+  .libros button { min-height: 34px; }
+  .menu { gap: 2px; width: 92px; }
+  .menu button:not([aria-current]) .pastilla { height: 26px; }
+  .pastilla { margin-bottom: 0; }
+  .pasar, .tamanos { padding: 2px 8px; }
+  .boton-tamano { width: 44px; height: 44px; }
+  dialog { max-height: 96%; padding: 14px 24px; }
+  #numeros { width: min(520px, 92vw); }
+  #numeros p { min-height: 0; margin: 0; }
+  #numeros h2 { margin: 0; }
+  .teclas { grid-template-columns: repeat(6, 1fr); }
+  .teclas button { min-height: 48px; }
+}
+
+/* Con mouse, se marca lo que se puede tocar. */
+@media (hover: hover) and (pointer: fine) {
+  .fila:not(.marcada):hover, .album:hover, .enlace:hover, .boton-icono:not(:disabled):hover, .boton-texto:not(:disabled):hover { background: var(--caja-3); }
+  .teclas button:hover, .menu button:not([aria-current]):hover .pastilla { background: var(--claro); }
+}

@@ -15,7 +15,7 @@ La página para descargar la app está en https://mrxapps.github.io/coritos/desc
 - Los favoritos y los ajustes quedan en cada navegador. No hay cuentas ni se manda nada a ningún lado.
 - **Después de cambiar cualquier archivo de la web**: `node pruebas/version.cjs`. Sin eso, los celulares siguen con la versión guardada.
 - Para probar: `node pruebas/version.cjs --revisar`, `node pruebas/datos.cjs ruta/a/coritos.json` y, con Playwright,
-  `node pruebas/web.cjs ruta/a/coritos.json`.
+  `node pruebas/web.cjs ruta/a/coritos.json` y `node pruebas/tamanos.cjs ruta/a/coritos.json` (celulares, tablets y computadoras).
 
 ## La página de descarga
 
