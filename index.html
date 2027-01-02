@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src intent:; base-uri 'none'; form-action 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; media-src https:; connect-src 'self' https://raw.githubusercontent.com/m2rodri/coritos-cristianos/ https://cdn.jsdelivr.net/gh/m2rodri/; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Coritos Taquiycuna</title>
-  <meta name="description" content="Descarga la app para celulares Android.">
+  <meta name="description" content="Coritos e himnos en español y quechua. Se abre aquí mismo, sin descargar nada.">
   <meta property="og:title" content="Coritos Taquiycuna">
-  <meta property="og:description" content="Descarga la app para celulares Android.">
+  <meta property="og:description" content="Coritos e himnos en español y quechua. Se abre aquí mismo, sin descargar nada.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mrxapps.github.io/coritos/">
   <meta property="og:image" content="https://mrxapps.github.io/coritos/vista-previa.png">
@@ -17,63 +17,23 @@
   <meta property="og:site_name" content="Coritos Taquiycuna">
   <meta property="og:locale" content="es">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="icono.png">
-  <link rel="apple-touch-icon" href="icono.png">
-  <link rel="stylesheet" href="estilo.css">
-  <script src="celular.js"></script>
+  <meta name="apple-mobile-web-app-title" content="Coritos">
+  <link rel="icon" href="icono-192.png">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <link rel="manifest" href="manifiesto.json">
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <link rel="stylesheet" href="estilo-app.css">
+  <script src="tema.js"></script>
+  <script defer src="dibujos.js"></script>
+  <script defer src="cancionero.js"></script>
+  <script defer src="contenido.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <img src="icono.png" alt="" width="104" height="104">
-      <h1>Coritos Taquiycuna</h1>
-      <p>Coritos e himnos en español y quechua que cantamos en las Asambleas Reunidas al Nombre del Señor Jesucristo.</p>
-    </header>
-
-    <!-- Si no se pudo reconocer el celular, se ve la parte de Android. -->
-    <section class="iphone aviso">
-      <h2>Aún no está disponible para <span class="equipo">iPhone</span></h2>
-      <p>Por ahora, la app funciona solo en celulares Android.</p>
-      <p>Cuando haya una versión para <span class="equipo">iPhone</span>, la encontrarás en este mismo enlace.</p>
-    </section>
-
-    <section class="otro aviso">
-      <h2>Ábrela en tu celular</h2>
-      <p>La app es para celulares Android. Abre este mismo enlace en tu celular para instalarla.</p>
-      <p>Aún no está disponible para iPhone.</p>
-    </section>
-
-    <section class="android">
-      <a class="boton" href="https://m2rodri.github.io/coritos-cristianos/Coritos-Taquiycuna.apk">Descargar para Android</a>
-      <p class="integrado aviso">Se abre en Chrome para descargar. <b>¿No se abre?</b> Toca los tres puntos <b>⋮</b> de arriba y elige abrir en el navegador.</p>
-      <p class="datos">Pesa menos de 2 MB · Android 7 o más nuevo</p>
-      <h2>Cómo se instala</h2>
-      <p class="guia">Desliza para ver los 10 pasos.</p>
-      <ol class="capturas pasos" tabindex="0" aria-label="Pasos para instalar la app">
-        <li><img src="pasos/1.webp" alt="" width="200" height="400" loading="lazy"><span>Toca <b>Descargar para Android</b> y acepta la descarga.</span></li>
-        <li><img src="pasos/2.webp" alt="" width="200" height="400" loading="lazy"><span>Abre la carpeta <b>Descargas</b> y toca el archivo.</span></li>
-        <li><img src="pasos/3.webp" alt="" width="200" height="400" loading="lazy"><span>Si sale este aviso, toca <b>Ajustes</b> o <b>Configuración</b>.</span></li>
-        <li><img src="pasos/4.webp" alt="" width="200" height="400" loading="lazy"><span>Activa el permiso y vuelve atrás.</span></li>
-        <li><img src="pasos/5.webp" alt="" width="200" height="400" loading="lazy"><span>Toca <b>Instalar</b> y espera un momento.</span></li>
-        <li><img src="pasos/6.webp" alt="" width="200" height="400" loading="lazy"><span>Solo a algunos les sale Play Protect. Toca <b>Enviar esta vez</b> o, si dice así, <b>Analizar app</b>.</span></li>
-        <li><img src="pasos/7.webp" alt="" width="200" height="400" loading="lazy"><span>Si no conoce al desarrollador, toca <b>Más detalles</b> y luego <b>Instalar de todos modos</b>.</span></li>
-        <li><img src="pasos/8.webp" alt="" width="200" height="400" loading="lazy"><span>Cuando termine, toca <b>Abrir</b>. Con <b>Listo</b>, la abres después.</span></li>
-        <li><img src="pasos/9.webp" alt="" width="200" height="400" loading="lazy"><span>La app queda entre tus aplicaciones, con este icono.</span></li>
-        <li><img src="pasos/10.webp" alt="" width="200" height="400" loading="lazy"><span>Al abrirla por primera vez sale este saludo. Toca <b>Entrar</b>.</span></li>
-      </ol>
-      <p class="datos">Imágenes de ejemplo: en tu celular pueden verse un poco distintas, y puede que no te salgan todas.</p>
-      <h2>Así es la app</h2>
-      <div class="capturas" tabindex="0" role="region" aria-label="Imágenes de la app">
-        <a href="capturas/lista.webp"><img src="capturas/lista.webp" alt="" width="200" height="400" loading="lazy"><span>Todos los coritos en una lista</span></a>
-        <a href="capturas/letra.webp"><img src="capturas/letra.webp" alt="" width="200" height="400" loading="lazy"><span>Letra clara y fácil de leer</span></a>
-        <a href="capturas/quechua.webp"><img src="capturas/quechua.webp" alt="" width="200" height="400" loading="lazy"><span>Himnario en quechua</span></a>
-        <a href="capturas/himno.webp"><img src="capturas/himno.webp" alt="" width="200" height="400" loading="lazy"><span>Himnos en quechua, con su letra</span></a>
-        <a href="capturas/busqueda.webp"><img src="capturas/busqueda.webp" alt="" width="200" height="400" loading="lazy"><span>Busca por número o palabra</span></a>
-        <a href="capturas/libros.webp"><img src="capturas/libros.webp" alt="" width="200" height="400" loading="lazy"><span>Ordenados por libro</span></a>
-        <a href="capturas/oscuro.webp"><img src="capturas/oscuro.webp" alt="" width="200" height="400" loading="lazy"><span>También en modo oscuro</span></a>
-      </div>
-      <p class="datos">Funciona sin internet. Los coritos nuevos llegan solos.</p>
-    </section>
-  </main>
+  <div id="app"><noscript>Para ver los coritos, activa JavaScript en tu navegador.</noscript></div>
+  <dialog id="numeros" aria-label="Ir a un número"></dialog>
+  <dialog id="anuncio"></dialog>
+  <div id="circulo" aria-hidden="true"></div>
+  <div id="globo" role="status"></div>
 </body>
 </html>
