@@ -1,11 +1,11 @@
 'use strict';
 
 // Guarda la web en el celular para que abra sin internet. Los coritos los guarda contenido.js.
-// VERSION sale de los archivos: la escribe `node pruebas/version.cjs`. Con otra, los celulares bajan la web de nuevo, solos y sin avisos.
-const VERSION = 'f254ca06c7';
+// VERSION sale de los archivos: la escribe `node armar.cjs`. Con otra, los celulares bajan la web de nuevo, solos y sin avisos.
+const VERSION = 'c3c7c542fa';
 const DEPOSITO = `coritos-web-${VERSION}`;
 const ARCHIVOS = [
-  './', 'estilo-app.css', 'tema.js', 'dibujos.js', 'cancionero.js', 'contenido.js', 'app.js', 'manifiesto.json', 'icono-192.png',
+  './', 'manifiesto.json', 'icono-192.png',
   'letra/tinos_regular.woff2', 'letra/tinos_cursiva.woff2', 'letra/tinos_negrita.woff2', 'letra/tinos_negrita_cursiva.woff2',
 ];
 
